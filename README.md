@@ -1,6 +1,6 @@
-# ive. — Kevyn Jesus
+# ive.
 
-Personal portfolio of a front-end developer focused on e-commerce: Shopify and Nuvemshop storefronts, integrations and automation.
+Website of ive., the company of Kevyn Jesus: websites, integrations and automation.
 
 **[View live →](https://ikevyn.github.io/LP-Kevyn/)**
 
@@ -10,7 +10,7 @@ Personal portfolio of a front-end developer focused on e-commerce: Shopify and N
 
 - Single-page portfolio with real client work (Shopify and Nuvemshop stores in production)
 - "Behind the screen" section for the work you don't see: integrations, automations and data
-- Clean, Apple-inspired layout: Mona Sans, generous whitespace, one idea per section
+- Built on the ive. brandbook: Manrope, flat colors, one idea per section
 - Fully responsive, no framework, no build step
 
 ## Stack

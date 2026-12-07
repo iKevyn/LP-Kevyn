@@ -2,1913 +2,344 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kevyn, desenvolvedor web pleno. Front-end, integrações via API, automação de processos e dados. Shopify Partner certificado.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ive. · sites, integrações e automação</title>
+<meta name="description" content="A ive. faz sites, integrações e automações para lojas e empresas. Você fala direto com quem faz.">
+<meta property="og:title" content="ive. · sites, integrações e automação">
+<meta property="og:description" content="Seu site no ar. O resto no automático.">
 <meta name="theme-color" content="#ffffff" id="metaTheme">
-  <!-- Google tag (gtag.js) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230071e3'/%3E%3Cg fill='%23fff'%3E%3Crect x='31' y='31' width='12' height='27' rx='6'/%3E%3Crect x='57' y='31' width='12' height='27' rx='6'/%3E%3C/g%3E%3C/svg%3E">
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QTCVVH711H"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QTCVVH711H');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QTCVVH711H');
 </script>
-<title>ive. — Kevyn, desenvolvedor web pleno</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet">
-
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
 (function () {
-  var t = null;
+  var d = document.documentElement, t = null;
   try { t = localStorage.getItem('ive-theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', t);
-  var m = document.getElementById('metaTheme'); if (m) m.setAttribute('content', t === 'dark' ? '#000000' : '#ffffff');
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  d.dataset.theme = t; d.classList.add('js');
+  document.getElementById('metaTheme').content = t === 'dark' ? '#1d1d1f' : '#ffffff';
 })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>
+/* ive. · brandbook v1: grafite pra falar, azul pra apontar, branco pra respirar. Cores chapadas. */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  --nav-bg: rgba(255,255,255,0.85);
-  --nav-bg-solid: rgba(255,255,255,0.95);
-  --soft: rgba(0,0,0,0.04);
-  --soft-line: rgba(0,0,0,0.1);
-  --cta-bg: #1d1d1f;
-  --bg: #ffffff;
-  --bg-2: #f5f5f7;
-  --bg-3: #e8e8ed;
-  --text: #1d1d1f;
-  --text-2: #6e6e73;
-  --text-3: #a1a1a6;
-  --accent: #0071e3;
-  --accent-hover: #0077ed;
-  --border: rgba(0,0,0,0.08);
-  --radius: 18px;
-  --font: 'Mona Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-html { scroll-behavior: smooth; background: var(--bg); }
-
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ─── SCROLL PROGRESS BAR ─── */
-#scrollBar {
-  position: fixed; top: 0; left: 0; height: 2px;
-  background: linear-gradient(90deg, var(--accent), #5ac8fa);
-  z-index: 9999; width: 0%;
-  transition: width 0.08s linear;
-}
-
-/* ─── CURSOR GLOW (light) ─── */
-#cursorGlow {
-  position: fixed; pointer-events: none; z-index: 8999;
-  width: 480px; height: 480px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,113,227,0.06) 0%, transparent 65%);
-  transform: translate(-50%, -50%);
-  transition: opacity 0.5s ease;
-  opacity: 0;
-}
-
-/* ─── NAV ─── */
-header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 52px;
-  background: var(--nav-bg);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--border);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: navDrop 0.7s cubic-bezier(0.22,1,0.36,1) both;
-}
-@keyframes navDrop {
-  from { transform: translateY(-100%); opacity: 0; }
-  to   { transform: translateY(0);     opacity: 1; }
-}
-header.scrolled { background: var(--nav-bg-solid); }
-
-.nav-inner {
-  width: 100%;
-  max-width: 980px;
-  padding: 0 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-}
-.nav-inner nav { margin-left: auto; }
-
-.nav-logo {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: -0.3px;
-}
-
-nav {
-  display: flex;
-  gap: 36px;
-  align-items: center;
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--text-2);
-  font-size: 13px;
-  font-weight: 400;
-  transition: color 0.2s;
-  position: relative;
-}
-nav a:hover { color: var(--text); }
-
-/* Nav active dot */
-.nav-dot {
-  position: absolute; bottom: -10px; left: 50%;
-  transform: translateX(-50%) scale(0);
-  width: 4px; height: 4px; border-radius: 50%;
-  background: var(--accent);
-  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
-}
-nav a.active .nav-dot { transform: translateX(-50%) scale(1); }
-
-.nav-cta {
-  font-size: 13px;
-  color: var(--accent) !important;
-  font-weight: 500;
-}
-
-/* ─── HERO ─── */
-.hero {
-  padding-top: 140px;
-  padding-bottom: 100px;
-  text-align: center;
-  max-width: 980px;
-  margin: 0 auto;
-  padding-left: 22px;
-  padding-right: 22px;
-  position: relative;
-  will-change: transform, opacity, filter;
-}
-
-/* Subtle light orbs behind hero text */
-.hero-bg {
-  position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  overflow: hidden;
-}
-.hero-orb {
-  position: absolute; border-radius: 50%; filter: blur(80px);
-}
-.hero-orb-1 {
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(0,113,227,0.07) 0%, transparent 70%);
-  top: -80px; left: 50%; transform: translateX(-50%);
-  animation: orbFloat1 9s ease-in-out infinite;
-}
-.hero-orb-2 {
-  width: 320px; height: 320px;
-  background: radial-gradient(circle, rgba(0,180,100,0.05) 0%, transparent 70%);
-  bottom: 0; right: 5%;
-  animation: orbFloat2 11s ease-in-out infinite;
-}
-@keyframes orbFloat1 {
-  0%,100% { transform: translateX(-50%) translateY(0); }
-  50%     { transform: translateX(-50%) translateY(-24px); }
-}
-@keyframes orbFloat2 {
-  0%,100% { transform: translateY(0); }
-  50%     { transform: translateY(-16px); }
-}
-
-.hero-content { position: relative; z-index: 1; }
-
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  padding: 6px 16px;
-  background: rgba(0,113,227,0.07);
-  border: 1px solid rgba(0,113,227,0.18);
-  border-radius: 100px;
-  opacity: 0;
-  animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.15s forwards;
-}
-.eyebrow-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent);
-  animation: dotPulse 2.2s ease-in-out infinite;
-}
-@keyframes dotPulse {
-  0%,100% { opacity: 1; transform: scale(1); }
-  50%     { opacity: 0.4; transform: scale(0.7); }
-}
-
-.hero h1 {
-  font-size: clamp(48px, 7vw, 80px);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
-  color: var(--text);
-  margin-bottom: 22px;
-  opacity: 0;
-  animation: fadeUp 0.01s 0.2s forwards;
-}
-
-.hero h1 em {
-  font-style: normal;
-  color: var(--text-2);
-  font-weight: 300;
-}
-
-/* Word reveal spans */
-.hero-word { display: inline-block; overflow: hidden; vertical-align: bottom; }
-.hero-word-inner {
-  display: inline-block; opacity: 0; transform: translateY(105%);
-  animation: wordUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
-}
-@keyframes wordUp { to { opacity: 1; transform: translateY(0); } }
-
-.hero-sub {
-  font-size: 19px;
-  color: var(--text-2);
-  font-weight: 400;
-  max-width: 560px;
-  margin: 0 auto 40px;
-  line-height: 1.55;
-  opacity: 0;
-  animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.9s forwards;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-  opacity: 0;
-  animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 1.05s forwards;
-}
-
-/* Scroll hint */
-.scroll-hint {
-  position: absolute; bottom: 24px; left: 0; right: 0;
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  opacity: 0; animation: fadeUp 1s ease 1.6s forwards;
-}
-.scroll-hint span { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
-.scroll-line {
-  width: 1px; height: 32px;
-  background: linear-gradient(to bottom, var(--text-3), transparent);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-@keyframes scrollPulse {
-  0%,100% { opacity: 0.4; transform: scaleY(1);   }
-  50%     { opacity: 1;   transform: scaleY(1.25); }
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 14px 28px;
-  background: var(--accent);
-  color: #fff;
-  border-radius: 980px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  transition: background 0.2s, box-shadow 0.3s;
-  box-shadow: 0 0 0 0 rgba(0,113,227,0.3);
-  will-change: transform;
-}
-.btn-primary:hover {
-  background: var(--accent-hover);
-  box-shadow: 0 0 0 6px rgba(0,113,227,0.1), 0 10px 36px rgba(0,113,227,0.22);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 14px 28px;
-  background: var(--soft);
-  border: 1px solid var(--soft-line);
-  color: var(--text);
-  border-radius: 980px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  transition: background 0.2s, border-color 0.2s;
-  backdrop-filter: blur(8px);
-}
-.btn-secondary:hover { background: rgba(0,0,0,0.07); border-color: rgba(0,0,0,0.15); }
-
-/* ─── STATS ─── */
-.stats-band {
-  background: var(--bg-2);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 60px 22px;
-}
-
-.stats-inner {
-  max-width: 700px;
-  margin: 0 auto;
-  display: flex;
-  gap: 2px;
-  background: var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.stat-item {
-  flex: 1;
-  text-align: center;
-  padding: 44px 16px;
-  background: var(--bg);
-  transition: background 0.3s;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s;
-}
-.stat-item:hover { background: var(--bg-2); }
-.stat-item.revealed { opacity: 1; transform: translateY(0); }
-.stat-item:nth-child(2) { transition-delay: 0.1s; }
-.stat-item:nth-child(3) { transition-delay: 0.2s; }
-
-.stat-num {
-  font-size: 52px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: var(--text);
-  line-height: 1;
-  margin-bottom: 8px;
-}
-
-.stat-lbl {
-  font-size: 13px;
-  color: var(--text-2);
-  letter-spacing: -0.01em;
-}
-
-/* ─── SECTION COMMON ─── */
-.section {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 120px 22px;
-}
-
-.section-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 14px;
-  display: block;
-}
-
-.section-title {
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--text);
-  margin-bottom: 16px;
-}
-
-.section-body {
-  font-size: 17px;
-  color: var(--text-2);
-  max-width: 560px;
-  line-height: 1.6;
-}
-
-/* ─── ABOUT ─── */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
-}
-
-.about-text .section-body { margin-bottom: 52px; }
-
-.certs-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border-top: 1px solid var(--border);
-}
-
-.cert-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border);
-  opacity: 0;
-  transform: translateX(-16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-.cert-row.revealed { opacity: 1; transform: translateX(0); }
-.cert-row:nth-child(2) { transition-delay: 0.1s; }
-.cert-row:nth-child(3) { transition-delay: 0.2s; }
-
-.cert-row-title { font-size: 15px; font-weight: 600; color: var(--text); }
-.cert-row-sub { font-size: 13px; color: var(--text-2); margin-top: 2px; }
-
-.cert-badge {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--text);
-  background: var(--bg-3);
-  padding: 5px 10px;
-  border-radius: 4px;
-}
-
-.about-visual {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
-  position: sticky;
-  top: 72px;
-}
-.about-visual.revealed { opacity: 1; transform: translateY(0); }
-
-.about-photo-wrap {
-  aspect-ratio: 3/4;
-  border-radius: 28px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 100px;
-  padding: 2px;
-  /* Animated gradient border */
-  background: conic-gradient(from var(--angle, 0deg),
-    rgba(0,113,227,0.5) 0deg,
-    rgba(0,200,80,0.25) 120deg,
-    rgba(100,160,255,0.2) 200deg,
-    rgba(0,113,227,0.5) 360deg);
-  animation: rotateBorder 6s linear infinite;
-}
-@property --angle {
-  syntax: '<angle>'; inherits: true; initial-value: 0deg;
-}
-@keyframes rotateBorder { to { --angle: 360deg; } }
-
-.photo-inner {
-  width: 100%; height: 100%; border-radius: 26px; overflow: hidden;
-  background: var(--bg-2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 80px;
-  animation: photoFloat 5s ease-in-out infinite;
-  position: relative;
-}
-@keyframes photoFloat {
-  0%,100% { transform: translateY(0) scale(1); }
-  50%     { transform: translateY(-6px) scale(1.008); }
-}
-.photo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo-inner::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to bottom, transparent 55%, rgba(0,0,0,0.18) 100%);
-  border-radius: 26px; z-index: 1; pointer-events: none;
-}
-
-/* ─── FAQ ─── */
-#faq { background: var(--bg-2); max-width: 100%; padding: 0; }
-#faq .section-inner {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 120px 22px;
-}
-
-.faq-header { text-align: center; margin-bottom: 80px; }
-.faq-header .section-body { margin: 0 auto; }
-
-.faq-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 48px;
-}
-
-.faq-item {
-  border-bottom: 1px solid var(--border);
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-.faq-item.revealed { opacity: 1; transform: translateY(0); }
-
-.faq-question {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 22px 0;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
-  line-height: 1.4;
-  user-select: none;
-  transition: color 0.2s;
-}
-.faq-question:hover { color: var(--accent); }
-
-.faq-icon-wrap {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--bg-3);
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 1px;
-  transition: background 0.2s, border-color 0.2s, transform 0.3s;
-}
-.faq-item.active .faq-icon-wrap {
-  background: var(--accent);
-  border-color: var(--accent);
-  transform: rotate(45deg);
-}
-.faq-icon-wrap svg { width: 10px; height: 10px; }
-.faq-icon-wrap svg path { stroke: var(--text-2); transition: stroke 0.2s; }
-.faq-item.active .faq-icon-wrap svg path { stroke: #fff; }
-
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  font-size: 14px;
-  color: var(--text-2);
-  line-height: 1.7;
-  transition: max-height 0.35s ease, padding-bottom 0.35s ease, opacity 0.35s ease;
-  opacity: 0;
-}
-.faq-item.active .faq-answer {
-  max-height: 200px;
-  opacity: 1;
-  padding-bottom: 22px;
-}
-
-/* ─── CTA FINAL ─── */
-.cta-strip {
-  background: var(--cta-bg);
-  padding: 120px 22px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-/* Subtle glow behind cta text */
-.cta-strip::before {
-  content: ''; position: absolute;
-  width: 700px; height: 350px;
-  background: radial-gradient(ellipse, rgba(0,113,227,0.2) 0%, transparent 70%);
-  top: 50%; left: 50%; transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.cta-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
-
-.cta-strip h2 {
-  font-size: clamp(36px, 5vw, 60px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: #fff;
-  line-height: 1.08;
-  margin-bottom: 16px;
-}
-
-/* CTA accent word */
-.cta-strip h2 .cta-accent {
-  background: linear-gradient(135deg, #5ac8fa 0%, var(--accent) 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-}
-
-.cta-strip p {
-  font-size: 17px;
-  color: rgba(255,255,255,0.6);
-  max-width: 480px;
-  margin: 0 auto 40px;
-  line-height: 1.55;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s;
-}
-.cta-strip p.revealed { opacity: 1; transform: translateY(0); }
-
-.btn-white {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 15px 32px;
-  background: #fff;
-  color: #1d1d1f;
-  border-radius: 980px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s, background 0.2s, box-shadow 0.3s;
-  will-change: transform;
-}
-.btn-white.revealed { opacity: 1; transform: translateY(0); }
-.btn-white:hover { background: #f0f0f0; box-shadow: 0 18px 52px rgba(0,0,0,0.4); }
-
-/* CTA word reveal — each word stays together, letters animate inside */
-.cta-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-.cta-char {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(26px) rotate(4deg);
-  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1);
-}
-.cta-strip.cta-on .cta-char {
-  opacity: 1;
-  transform: translateY(0) rotate(0deg);
-}
-
-/* ─── FOOTER ─── */
-footer {
-  background: var(--bg-2);
-  border-top: 1px solid var(--border);
-  padding: 60px 22px 40px;
-}
-
-.footer-inner {
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-
-.footer-brand { max-width: 260px; }
-.footer-brand p { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 8px; }
-.footer-brand span { font-size: 12px; color: var(--text-3); }
-
-.footer-links {
-  display: flex;
-  gap: 60px;
-  flex-wrap: wrap;
-}
-
-.footer-col h4 {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin-bottom: 16px;
-}
-
-.footer-col a {
-  display: block;
-  font-size: 13px;
-  color: var(--text-2);
-  text-decoration: none;
-  margin-bottom: 10px;
-  transition: color 0.2s;
-}
-.footer-col a:hover { color: var(--text); }
-
-.footer-bottom {
-  padding-top: 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.footer-bottom span { font-size: 12px; color: var(--text-3); }
-
-/* ─── FLOAT ─── */
-.float-cta {
-  position: fixed;
-  bottom: 28px; right: 28px;
-  z-index: 99;
-  background: #25d366;
-  color: #fff;
-  width: 52px; height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
-  transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s;
-}
-.float-cta:hover { transform: scale(1.1); box-shadow: 0 8px 36px rgba(37,211,102,0.55); }
-.float-cta svg { width: 22px; height: 22px; }
-/* Pulse ring */
-.float-cta::before {
-  content: ''; position: absolute; inset: -5px;
-  border-radius: 50%; border: 2px solid rgba(37,211,102,0.4);
-  animation: waPulse 2.4s ease-out infinite;
-}
-@keyframes waPulse {
-  0%   { transform: scale(1);    opacity: 0.7; }
-  70%  { transform: scale(1.38); opacity: 0; }
-  100% { transform: scale(1.38); opacity: 0; }
-}
-
-/* ─── ANIMATIONS ─── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
-}
-.reveal.revealed { opacity: 1; transform: translateY(0); }
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 768px) {
-  nav { display: none; }
-  .theme-toggle { margin-left: auto; }
-  .hero h1 { font-size: 44px; }
-  .hero-sub { font-size: 17px; }
-  .bento-grid { grid-template-columns: 1fr; }
-  .bento-card.wide { grid-template-columns: 1fr; gap: 32px; }
-  .bento-visual { display: none; }
-  .about-grid { grid-template-columns: 1fr; }
-  .about-visual { position: static; }
-  .faq-cols { grid-template-columns: 1fr; }
-  .footer-links { gap: 32px; }
-  .footer-top { flex-direction: column; }
-  .stats-inner { border-radius: 16px; }
-  .stat-item { padding: 32px 10px; }
-}
-/* ─── CLIENTS CAROUSEL ─── */
-.clients-band {
-  padding: 80px 0;
-  overflow: hidden;
-  position: relative;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-.clients-band::before,
-.clients-band::after {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0;
-  width: 120px;
-  z-index: 2;
-  pointer-events: none;
-}
-.clients-band::before { left: 0; background: linear-gradient(to right, var(--bg) 0%, transparent 100%); }
-.clients-band::after  { right: 0; background: linear-gradient(to left,  var(--bg) 0%, transparent 100%); }
-
-.clients-header {
-  text-align: center;
-  margin-bottom: 48px;
-  padding: 0 22px;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.clients-header.revealed { opacity: 1; transform: translateY(0); }
-.clients-header .section-label { display: block; margin-bottom: 8px; }
-.clients-header p { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: var(--text); }
-
-.carousel-row { display: flex; width: max-content; }
-.carousel-row--fwd { animation: carouselFwd 46s linear infinite; }
-.carousel-row--rev { animation: carouselRev 42s linear infinite; margin-top: 14px; }
-
-@keyframes carouselFwd { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes carouselRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-
-.logo-card {
-  display: flex; align-items: center; justify-content: center;
-  width: 180px; height: 80px; margin: 0 10px; border-radius: 14px;
-  border: 1px solid var(--border); background: var(--bg); flex-shrink: 0;
-  position: relative; overflow: hidden;
-  transition: border-color 0.3s, background 0.3s, transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s;
-}
-.logo-card::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.7) 50%, transparent 65%);
-  transform: translateX(-120%);
-}
-
-.logo-inner {
-  display: flex; align-items: center; justify-content: center;
-  width: 100%; height: 100%; padding: 16px 20px;
-  filter: grayscale(1) opacity(0.45); transition: filter 0.3s ease;
-}
-.logo-inner img { max-width: 100%; max-height: 44px; width: auto; height: auto; object-fit: contain; display: block; }
-
-/* hover só em mouse: no toque o :hover gruda e travava o carrossel */
-@media (hover: hover) and (pointer: fine) {
-  .clients-band:hover .carousel-row { animation-play-state: paused; }
-  .logo-card:hover {
-    border-color: rgba(0,113,227,0.2); background: var(--bg-2);
-    transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 32px rgba(0,0,0,0.07);
-  }
-  .logo-card:hover::after { transform: translateX(120%); transition: transform 0.5s ease; }
-  .logo-card:hover .logo-inner { filter: grayscale(0) opacity(1); }
-}
-
-@media (max-width: 768px) {
-  .logo-card { width: 148px; height: 68px; }
-  .clients-band::before, .clients-band::after { width: 60px; }
-}
-
-/* ═══════════ V5 — fluxo redesenhado ═══════════ */
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
-.sec { padding: 160px 0; }
-.sec-alt { background: var(--bg-2); }
-.eyebrow { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 14px; letter-spacing: -0.01em; }
-.big { font-size: clamp(40px, 6vw, 72px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.04; color: var(--text); }
-.big em { font-style: normal; color: var(--text-3); font-weight: 300; }
-.lead { font-size: clamp(19px, 2vw, 22px); color: var(--text-2); line-height: 1.5; max-width: 620px; margin-top: 22px; letter-spacing: -0.01em; }
-.center { text-align: center; }
-.center .lead { margin-left: auto; margin-right: auto; }
-.sec-head { margin-bottom: 88px; }
-
-/* hero ajustes */
-.hero { padding-top: 180px; padding-bottom: 150px; }
-.hero h1 { font-size: clamp(52px, 8.4vw, 104px); letter-spacing: -0.05em; line-height: 1.04; }
-.hero-word { padding: .14em .08em .14em; margin: -.14em -.08em -.14em; }
-.hero-sub { font-size: 21px; max-width: 600px; }
-
-/* trabalho */
-.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 24px; }
-.work-card { display: block; color: inherit; text-decoration: none; }
-.work-card:nth-child(3n+2) { transition-delay: .08s; }
-.work-card:nth-child(3n) { transition-delay: .16s; }
-.work-card.wide { grid-column: 1 / -1; }
-.shot {
-  position: relative; aspect-ratio: 16/11; overflow: hidden; border-radius: 18px;
-  background: var(--bg-2); box-shadow: 0 0 0 1px var(--border);
-}
-.work-card.wide .shot { aspect-ratio: 16/7.2; }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; transition: object-position 1.4s cubic-bezier(0.22,1,0.36,1); }
-/* print da página inteira: no hover o site "rola" dentro do card */
-.shot.scan img { transition-duration: var(--scan-back, 1.4s); }
-.work-card.scanning .shot.scan img { object-position: 50% 100%; transition: object-position var(--scan, 7s) cubic-bezier(0.45,0,0.55,1); }
-@media (hover: hover) and (pointer: fine) {
-  .work-card:hover .shot.scan img { object-position: 50% 100%; transition: object-position var(--scan, 7s) cubic-bezier(0.45,0,0.55,1); }
-  .work-card:hover .shot:not(.scan) img { transform: scale(1.035); }
-  .shot:not(.scan) img { transition: transform 1.1s cubic-bezier(0.22,1,0.36,1); }
-}
-.work-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 22px; }
-.work-name { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; }
-.work-plat { font-size: 13px; color: var(--text-3); white-space: nowrap; }
-.work-desc { font-size: 15px; color: var(--text-2); line-height: 1.5; margin-top: 6px; max-width: 460px; }
-.work-go { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--accent); }
-.work-go i { font-style: normal; display: inline-block; transition: transform .3s cubic-bezier(0.22,1,0.36,1); }
-.work-card:hover .work-go i { transform: translate(2px,-2px); }
-
-/* o que eu faço */
-.cap { border-top: 1px solid var(--border); }
-.cap-row {
-  display: grid; grid-template-columns: 80px 1fr 1.15fr; gap: 32px; padding: 56px 0;
-  border-bottom: 1px solid var(--border); align-items: start;
-}
-.cap-num { font-size: 13px; font-weight: 600; color: var(--text-3); padding-top: 12px; font-variant-numeric: tabular-nums; }
-.cap-title { font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
-.cap-body p { font-size: 18px; color: var(--text); line-height: 1.5; letter-spacing: -0.01em; }
-.cap-list { list-style: none; margin-top: 22px; display: grid; gap: 10px; }
-.cap-list li { font-size: 15px; color: var(--text-2); display: flex; gap: 12px; align-items: baseline; }
-.cap-list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; transform: translateY(-2px); }
-.cap-row .cap-title { transition: color .4s; }
-.cap-row:hover .cap-title { color: var(--accent); }
-.tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 72px; }
-.tools span { font-size: 13px; color: var(--text-2); padding: 7px 15px; border-radius: 980px; background: var(--bg-2); }
-
-/* processo */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; position: relative; }
-.steps::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 1px; background: var(--border); }
-.step { position: relative; padding-top: 36px; }
-.step::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1.5px var(--accent); }
-.step h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 8px; }
-.step p { font-size: 15px; color: var(--text-2); line-height: 1.55; }
-
-/* números + marcas */
-.proof .stats-inner { max-width: 820px; width: calc(100% - 44px); margin: 0 auto; }
-.proof .clients-band { border-bottom: 0; padding: 72px 0 0; background: transparent; }
-.sec-alt .tools span { background: var(--bg); }
-.proof .logo-card { background: var(--bg); }
-.proof .clients-band::before { background: linear-gradient(to right, var(--bg-2) 0%, transparent 100%); }
-.proof .clients-band::after { background: linear-gradient(to left, var(--bg-2) 0%, transparent 100%); }
-.proof:not(.sec-alt) .clients-band::before { background: linear-gradient(to right, var(--bg) 0%, transparent 100%); }
-.proof:not(.sec-alt) .clients-band::after { background: linear-gradient(to left, var(--bg) 0%, transparent 100%); }
-
-/* sobre */
-.about-grid { gap: 96px; align-items: center; }
-.about-text .big { font-size: clamp(40px, 5vw, 60px); }
-.about-text .lead { margin-bottom: 40px; }
-.timeline { border-top: 1px solid var(--border); }
-.tl-row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
-.tl-year { font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; }
-.tl-what { font-size: 15px; font-weight: 600; }
-.tl-what span { display: block; font-size: 13px; font-weight: 400; color: var(--text-2); margin-top: 2px; }
-
-/* faq */
-#faq .section-inner { max-width: 760px; }
-.faq-list { border-top: 1px solid var(--border); }
-.faq-list .faq-question { font-size: 17px; padding: 26px 0; }
-
-@media (max-width: 860px) {
-  .sec { padding: 112px 0; }
-  .sec-head { margin-bottom: 56px; }
-  .hero { padding-top: 140px; padding-bottom: 110px; }
-  .work-grid { grid-template-columns: 1fr 1fr; gap: 48px 20px; }
-  .cap-row { grid-template-columns: 1fr; gap: 14px; padding: 40px 0; }
-  .cap-num { padding-top: 0; }
-  .steps { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
-  .steps::before { display: none; }
-  .about-grid { gap: 56px; }
-}
-@media (max-width: 520px) {
-  .work-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
-  .tl-row { grid-template-columns: 1fr; gap: 2px; }
-}
-
-.cta-strip h2 .cta-accent .cta-char { -webkit-text-fill-color: #47a6ff; color: #47a6ff; }
-/* ═══════════ MODO NOTURNO ═══════════ */
-:root[data-theme="dark"] {
-  --bg: #000000;
-  --bg-2: #101012;
-  --bg-3: #232326;
-  --text: #f5f5f7;
-  --text-2: #a1a1a6;
-  --text-3: #6e6e73;
-  --accent: #2997ff;
-  --accent-hover: #47a6ff;
-  --border: rgba(255,255,255,0.10);
-  --nav-bg: rgba(0,0,0,0.72);
-  --nav-bg-solid: rgba(0,0,0,0.85);
-  --soft: rgba(255,255,255,0.06);
-  --soft-line: rgba(255,255,255,0.14);
-  --cta-bg: #101012;
-  color-scheme: dark;
-}
-:root[data-theme="dark"] .logo-inner { filter: grayscale(1) invert(1) opacity(0.55); }
-@media (hover: hover) and (pointer: fine) { :root[data-theme="dark"] .logo-card:hover .logo-inner { filter: grayscale(1) invert(1) opacity(0.9); } }
-:root[data-theme="dark"] .logo-card::after { display: none; }
-:root[data-theme="dark"] .cta-strip { border-top: 1px solid var(--border); }
-:root[data-theme="dark"] .hero-orb-1 { background: radial-gradient(circle, rgba(41,151,255,0.12) 0%, transparent 70%); }
-:root[data-theme="dark"] #cursorGlow { background: radial-gradient(circle, rgba(41,151,255,0.08) 0%, transparent 65%); }
-:root[data-theme="dark"] .photo-inner::after { background: linear-gradient(to bottom, transparent 55%, rgba(0,0,0,0.35) 100%); }
-html, body, header, .sec-alt, footer, #faq, .stat-item, .work-card { transition: background-color .45s ease, color .45s ease; }
-
-/* toggle */
-.nav-right { display: flex; align-items: center; gap: 28px; }
-.theme-toggle {
-  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--soft-line);
-  background: var(--soft); color: var(--text); cursor: pointer; display: grid; place-items: center;
-  transition: background .25s, transform .4s cubic-bezier(0.22,1,0.36,1);
-}
-.theme-toggle:hover { background: var(--bg-3); }
-.lang-toggle {
-  height: 34px; padding: 0 4px; border-radius: 17px; border: 1px solid var(--soft-line); background: var(--soft);
-  display: inline-flex; align-items: center; gap: 2px; cursor: pointer; margin-right: -18px;
-  font: 500 11.5px/1 var(--mono); letter-spacing: 0; transition: background .25s;
-}
-.lang-toggle:hover { background: var(--bg-3); }
-.lang-toggle span { display: grid; place-items: center; padding: 6px 7px; border-radius: 13px; opacity: .45; filter: grayscale(.6); transition: background .3s, opacity .3s, filter .3s; }
-.lang-toggle span.on { opacity: 1; filter: none; }
-.lang-toggle svg { width: 18px; height: 12.6px; border-radius: 2px; display: block; box-shadow: 0 0 0 .5px rgba(0,0,0,.15); }
-.lang-toggle span.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-@media (max-width: 768px) { .lang-toggle { margin-left: auto; margin-right: -18px; } .theme-toggle { margin-left: 0; } }
-.theme-toggle:active { transform: scale(.92); }
-.theme-toggle svg { width: 16px; height: 16px; grid-area: 1 / 1; transition: opacity .35s, transform .5s cubic-bezier(0.22,1,0.36,1); }
-.theme-toggle .i-moon { opacity: 1; transform: rotate(0) scale(1); }
-.theme-toggle .i-sun { opacity: 0; transform: rotate(-90deg) scale(.6); }
-:root[data-theme="dark"] .theme-toggle .i-moon { opacity: 0; transform: rotate(90deg) scale(.6); }
-:root[data-theme="dark"] .theme-toggle .i-sun { opacity: 1; transform: rotate(0) scale(1); }
-
-.work-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.work-tags span { font-size: 11.5px; color: var(--text-2); padding: 4px 10px; border-radius: 980px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--border); }
-
-/* ═══════════ V1 TÉCNICA ═══════════ */
-:root { --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-.eyebrow, .hero-eyebrow, .cap-num, .work-plat, .tools span, .work-tags span, .cert-badge, .stat-lbl, .xp-when, .stack-group h4, .bts-kind { font-family: var(--mono); letter-spacing: 0; }
-.hero-eyebrow { text-transform: none; font-weight: 500; }
-.eyebrow { font-weight: 500; font-size: 12.5px; }
-.code-card {
-  max-width: 560px; margin: 64px auto 0; text-align: left; border-radius: 16px; overflow: hidden;
-  background: var(--bg-2); box-shadow: 0 0 0 1px var(--border), 0 24px 60px rgba(0,0,0,.06);
-  opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 1.25s forwards;
-}
-.code-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-.code-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-3); }
-.code-bar span { margin-left: 10px; font: 500 12px var(--mono); color: var(--text-3); }
-.code-card pre { margin: 0; padding: 20px 22px 22px; font: 13px/1.75 var(--mono); color: var(--text); overflow-x: auto; }
-.code-card .c { color: var(--text-3); } .code-card .k { color: var(--accent); } .code-card .s { color: #1a8a4a; }
-:root[data-theme="dark"] .code-card .s { color: #5fd38d; }
-:root[data-theme="dark"] .code-card { box-shadow: 0 0 0 1px var(--border); }
-
-/* por trás da tela */
-.bts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 120px; }
-.bts-head { grid-column: 1 / -1; margin-bottom: 24px; }
-.bts-head h3 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.08; }
-.bts-head h3 em { font-style: normal; color: var(--text-3); font-weight: 300; }
-.bts-head p { font-size: 17px; color: var(--text-2); margin-top: 12px; max-width: 560px; }
-.bts-card { background: var(--bg-2); border-radius: 20px; padding: 28px 26px; }
-.bts-kind { font-size: 12px; color: var(--accent); }
-.bts-card h4 { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; margin: 10px 0 8px; line-height: 1.25; }
-.bts-card p { font-size: 14.5px; color: var(--text-2); line-height: 1.55; }
-.bts-card .work-tags span { background: var(--bg); }
-.bts-card:nth-child(3n+3) { transition-delay: .06s; } .bts-card:nth-child(3n+4) { transition-delay: .12s; }
-
-/* stack agrupada */
-.stack-groups { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--border); }
-.stack-group h4 { font-size: 12px; font-weight: 500; color: var(--text-3); margin-bottom: 14px; }
-.stack-group ul { list-style: none; display: grid; gap: 7px; }
-.stack-group li { font-size: 14.5px; color: var(--text); }
-
-/* experiência */
-.xp { border-top: 1px solid var(--border); }
-.xp-row { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 40px 0; border-bottom: 1px solid var(--border); }
-.xp-when { font-size: 12.5px; color: var(--text-3); padding-top: 6px; }
-.nav-tld { color: var(--accent); }
-.xp-when b { display: block; color: var(--accent); font-weight: 500; margin-bottom: 4px; }
-.xp-role { font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
-.xp-org { font-size: 15px; color: var(--text-2); margin-top: 4px; }
-.xp-row ul { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
-.xp-row li { font-size: 15px; color: var(--text-2); display: flex; gap: 12px; align-items: baseline; line-height: 1.5; }
-.xp-row li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; transform: translateY(-2px); }
-.xp-li { display: inline-block; margin-top: 32px; font: 500 13px var(--mono); color: var(--accent); text-decoration: none; }
-
-.about-gh { display: inline-block; margin-top: 28px; margin-right: 22px; font: 500 13px var(--mono); color: var(--accent); text-decoration: none; }
-@media (max-width: 860px) {
-  .bts { grid-template-columns: 1fr 1fr; }
-  .stack-groups { grid-template-columns: repeat(3, 1fr); }
-  .xp-row { grid-template-columns: 1fr; gap: 10px; padding: 32px 0; }
-}
-@media (max-width: 520px) {
-  .bts { grid-template-columns: 1fr; }
-  .stack-groups { grid-template-columns: 1fr 1fr; }
-  .code-card pre { font-size: 11.5px; padding: 16px; }
-}
-
-/* ═══════════ MARCA GIGANTE NO RODAPÉ ═══════════ */
-footer { overflow: hidden; }
-.ft-word {
-  font-weight: 800; font-size: min(18.5vw, 208px); line-height: .95; letter-spacing: -0.06em;
-  text-align: center; white-space: nowrap; overflow: hidden; user-select: none;
-  padding: 48px 0 .06em; margin-bottom: 8px; color: var(--text);
-}
-.ft-word span { display: inline-block; transform: translateY(105%); transition: transform 1s cubic-bezier(0.22,1,0.36,1); transition-delay: calc(var(--i) * 70ms); }
-.ft-word .tld { color: var(--accent); }
-.footer-top { border-bottom: 0; padding-bottom: 0; }
-footer.in .ft-word span { transform: none; }
-@media (max-width: 768px) { .ft-word { padding-top: 32px; } }
-@media (prefers-reduced-motion: reduce) { .ft-word span { transform: none; } }
-
-/* ═══════════ SEÇÕES EM CARDS ═══════════ */
-.stack { position: relative; border-radius: 0 0 44px 44px; box-shadow: 0 28px 60px -20px rgba(0,0,0,.14); transform-origin: 50% 100%; will-change: transform; }
-.stack + .stack, .stack + footer { margin-top: -44px; padding-top: calc(var(--pt, 160px) + 44px); }
-#trabalho.stack { background: var(--bg); }
-#experiencia.stack, #numeros.stack, #sobre.stack { background: var(--bg); }
-.cta-strip.stack { --pt: 120px; }
-#faq.stack { --pt: 0px; }
-footer { position: relative; --pt: 60px; }
-.stack + .stack::before, .stack + footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: inherit; pointer-events: none; }
-:root[data-theme="dark"] .stack { box-shadow: 0 1px 0 0 var(--border), 0 28px 60px -20px rgba(0,0,0,.6); }
-@media (max-width: 860px) { .stack { border-radius: 0 0 28px 28px; } .stack + .stack, .stack + footer { margin-top: -28px; padding-top: calc(var(--pt, 112px) + 28px); } }
+:root { --bg: #fff; --bg2: #f5f5f7; --line: #e8e8ed; --ink: #1d1d1f; --t2: #6e6e73; --t3: #a1a1a6; --link: #0071e3; --dot: #0071e3; --eye: #fff; --btn: #1d1d1f; --btn-t: #fff; --r: 28px; --py: 104px; --ease: cubic-bezier(.22,1,.36,1); }
+:root[data-theme="dark"] { --bg: #1d1d1f; --bg2: #2c2c2e; --line: #3a3a3d; --ink: #fff; --t2: #b4b4ba; --t3: #8e8e93; --link: #4da6ff; --btn: #fff; --btn-t: #1d1d1f; color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 40px; background: var(--bg); }
+body { font-family: Manrope, -apple-system, sans-serif; font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--bg); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; } ul, ol { list-style: none; } button { font: inherit; cursor: pointer; border: 0; } img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+h1, h2 { font-weight: 750; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(42px, 7.6vw, 92px); } h2 { font-size: clamp(36px, 5.4vw, 62px); }
+h1 span, h2 span { color: var(--t3); }
+h3 { font-size: 22px; font-weight: 750; letter-spacing: -.03em; line-height: 1.2; }
+.lead { font-size: clamp(18px, 2vw, 21px); color: var(--t2); max-width: 560px; margin-top: 20px; text-wrap: pretty; }
+.head { margin-bottom: 56px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 99px; background: var(--btn); color: var(--btn-t); font-weight: 600; font-size: 16px; white-space: nowrap; transition: transform .3s var(--ease); }
+.btn.alt { background: var(--bg2); color: var(--ink); } .alt .btn.alt { background: var(--bg); }
+.btn.sm { min-height: 38px; padding: 0 18px; font-size: 14px; } .btn:active { transform: scale(.97); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
+.go { display: inline-block; color: var(--link); font-weight: 600; font-size: 16px; } .go i { font-style: normal; display: inline-block; transition: transform .3s var(--ease); } a:hover > .go i { transform: translateX(3px); }
+
+/* o ponto */
+.wm { display: inline-flex; align-items: baseline; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.face { display: block; flex: none; } .wm .face { width: .4em; height: .4em; margin-left: .05em; transform: translateY(.03em); }
+.look { transition: transform .25s ease-out; } .smile { opacity: 0; }
+.blink { transform-box: fill-box; transform-origin: center; animation: pisca 5s infinite; }
+@keyframes pisca { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(.08); } }
+.feliz .smile { opacity: 1; } .feliz .blink { opacity: 0; }
+
+header { position: fixed; inset: 0 0 auto; z-index: 100; background: var(--bg); transition: background-color .3s; }
+header .wrap { display: flex; align-items: center; gap: 10px; height: 64px; }
+.logo { font-size: 30px; margin-right: auto; }
+nav { display: flex; gap: 28px; margin-right: 16px; } nav a { font-size: 15px; font-weight: 600; color: var(--t2); padding: 10px 0; } nav a:hover, nav a.on { color: var(--ink); }
+.lang, .tema { width: 38px; height: 38px; border-radius: 50%; background: var(--bg2); color: var(--ink); font-size: 13px; font-weight: 600; display: grid; place-items: center; }
+.tema svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .sol, [data-theme="dark"] .lua { display: none; } [data-theme="dark"] .sol { display: block; }
+
+.hero { padding: 132px 0 64px; text-align: center; }
+.hero .big { width: clamp(84px, 10vw, 124px); margin: 0 auto 30px; }
+.hero .lead { margin-left: auto; margin-right: auto; } .hero .acts { justify-content: center; }
+.marcas { margin-top: 72px; overflow: hidden; }
+.fita { display: flex; align-items: center; width: max-content; animation: anda 60s linear infinite; }
+.fita img { width: 116px; height: 40px; object-fit: contain; margin-right: 56px; filter: grayscale(1); opacity: .55; }
+[data-theme="dark"] .fita img { filter: grayscale(1) invert(1); } .fita { mix-blend-mode: multiply; } [data-theme="dark"] .fita { mix-blend-mode: screen; }
+@keyframes anda { to { transform: translateX(-50%); } }
+
+/* seções em cartão: a de cima sai, a próxima sobe */
+.stack { position: relative; padding: var(--py) 0; background: var(--bg); border-radius: 0 0 44px 44px; transform-origin: 50% 100%; }
+.stack.alt { background: var(--bg2); } #faz { border-radius: 44px; }
+.stack + .stack { margin-top: -44px; padding-top: calc(var(--py) + 44px); }
+.stack + .stack::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; margin-bottom: -1px; background: inherit; pointer-events: none; }
+#faz + .stack::before { display: none; }
+.card { background: var(--bg2); border-radius: var(--r); } .alt .card { background: var(--bg); }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.fr { display: flex; flex-direction: column; align-items: flex-start; padding: 30px; } .fr h3 { font-size: 30px; }
+.fr-p { font-size: 18px; margin-top: 14px; text-wrap: pretty; } .fr-ex { font-size: 15px; color: var(--t2); margin: 12px 0 26px; } .fr .go { margin-top: auto; }
+
+.pr { display: flex; flex-direction: column; align-items: flex-start; padding: 30px 30px 0; overflow: hidden; min-width: 0; }
+.pr-top { display: flex; align-items: center; gap: 14px; } .pr-top > img, .onda { width: 52px; height: 52px; object-fit: contain; flex: none; } .pr-top div > span { font-size: 14px; color: var(--t2); }
+.onda { display: grid; place-items: center; border-radius: 50%; background: #0f8f83; } .onda svg { width: 30px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.pr-f { font-size: 26px; font-weight: 750; letter-spacing: -.035em; line-height: 1.15; margin-top: 24px; text-wrap: balance; } .pr-d { font-size: 16px; color: var(--t2); margin: 8px 0 12px; text-wrap: pretty; }
+.vis { align-self: stretch; height: 280px; margin: auto -30px 0 0; border-radius: 18px 0 0 0; overflow: hidden; background: var(--bg); transform: translateY(26px); transition: transform .8s var(--ease); } .vis img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.frete { margin-right: 0; border-radius: 18px 18px 0 0; padding: 16px; font-size: 14.5px; white-space: nowrap; }
+.q, .q-h { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; } .q-h { justify-content: space-between; padding-top: 4px; } .q span, .q-h span { color: var(--t2); } .q b { flex: 1; font-weight: 600; } .q em { font-style: normal; font-variant-numeric: tabular-nums; min-width: 62px; text-align: right; }
+.q.on, .q.on span { background: #0b7a70; color: #fff; } .q-ok { display: flex; align-items: center; gap: 9px; padding: 10px 14px; font-weight: 600; } .q-ok i { width: 9px; height: 9px; border-radius: 50%; background: #0f8f83; }
+
+.pjs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 20px; }
+.shot { aspect-ratio: 16/11; border-radius: 22px; overflow: hidden; background: var(--line); } .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: object-position 1.2s var(--ease); }
+.scanning .scan img { object-position: 50% 100%; transition: object-position 8s cubic-bezier(.45,0,.55,1); }
+.pj-m { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; } .pj h3 { font-size: 19px; } .pj-m span { font-size: 14px; color: var(--t2); } .pj p { font-size: 15.5px; color: var(--t2); margin-top: 4px; text-wrap: pretty; }
+.mais { display: flex; margin: 44px auto 0; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 72px; text-align: center; } .nums dt { font-size: clamp(38px, 6vw, 68px); font-weight: 750; letter-spacing: -.045em; line-height: 1; } .nums dd { color: var(--t2); margin-top: 8px; font-size: 16px; }
+
+.fluxo { --fb: var(--bg); display: grid; grid-template-columns: repeat(4, 1fr); background: var(--fb); border-radius: var(--r); padding: 40px 34px; position: relative; }
+.fluxo li { position: relative; padding: 34px 16px 0 0; } .fluxo li::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: var(--line); } .fluxo li:last-child::before { display: none; }
+[data-theme="dark"] .fluxo li::before { background: #55555a; }
+.fluxo li::after { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 6px var(--fb); }
+.fluxo b { display: block; font-size: 20px; font-weight: 750; letter-spacing: -.03em; line-height: 1.2; } .fluxo span { font-size: 15px; color: var(--t2); }
+.js .fluxo li::after { transform: scale(0); transition: transform .5s var(--ease); } .js .fluxo.in li::after { transform: none; } .js .fluxo li::before { transform: scaleX(0); transform-origin: 0 0; transition: transform .5s ease; } .js .fluxo.in li::before { transform: none; }
+.fluxo li:nth-child(1)::before { transition-delay: .4s; } .fluxo li:nth-child(2)::after { transition-delay: .8s; } .fluxo li:nth-child(2)::before { transition-delay: 1s; } .fluxo li:nth-child(3)::after { transition-delay: 1.4s; } .fluxo li:nth-child(3)::before { transition-delay: 1.6s; } .fluxo li:nth-child(4)::after { transition-delay: 2s; }
+.notas { margin-top: 36px; padding: 0 34px; gap: 32px; } .notas p { color: var(--t2); font-size: 16px; margin-top: 6px; text-wrap: pretty; }
+
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; } .passos .face { width: 64px; margin-bottom: 20px; } .passos h3 { font-size: 24px; } .passos p { color: var(--t2); font-size: 16px; margin-top: 6px; text-wrap: pretty; }
+
+.quem { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: start; } .quem .head { margin-bottom: 36px; }
+.trilha li { display: grid; grid-template-columns: 116px 1fr; padding: 13px 0; border-top: 1px solid var(--line); } .trilha li > span { color: var(--t2); font-size: 15px; } .trilha b { display: block; font-weight: 600; font-size: 16px; } .trilha small { font-size: 14.5px; color: var(--t2); }
+.links { display: flex; gap: 22px; margin-top: 18px; color: var(--link); font-weight: 600; font-size: 16px; }
+.foto { width: 100%; aspect-ratio: 1/1.02; object-fit: cover; border-radius: var(--r); } .firma { margin-top: 14px; padding: 24px 26px; display: flex; align-items: center; gap: 24px; } .firma .wm { font-size: 46px; } .firma b { display: block; font-weight: 750; font-size: 16px; white-space: nowrap; } .firma p { font-size: 14.5px; line-height: 1.45; } .firma p span { color: var(--t2); } .tec { font-size: 14px; color: var(--t2); margin: 16px 4px 0; }
+
+.duv { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; } details { border-top: 1px solid var(--line); } [data-theme="light"] .alt details { border-color: #dcdce1; } details:first-child { border: 0; }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 21px 0; font-size: 19px; font-weight: 600; letter-spacing: -.02em; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+summary i { position: relative; width: 16px; height: 16px; flex: none; } summary i::before, summary i::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; border-radius: 2px; background: var(--link); transition: transform .3s var(--ease); } summary i::after { transform: rotate(90deg); } [open] summary i::after { transform: none; } details p { color: var(--t2); padding: 0 40px 24px 0; text-wrap: pretty; }
+
+.stack.azul { background: #0071e3; color: #fff; --dot: #fff; --eye: #0071e3; text-align: center; --py: 104px; } .azul .mid { width: 84px; margin: 0 auto 28px; } .azul .lead { color: #fff; margin: 18px auto 0; } .azul .acts { justify-content: center; gap: 14px 26px; } .azul .btn { background: #fff; color: #1d1d1f; } .mail { font-weight: 600; padding: 12px 0; } .azul :focus-visible { outline-color: #fff; }
+footer { padding: 56px 0 32px; overflow: hidden; } .giga { text-align: center; line-height: 1; font-size: min(36vw, 380px); overflow: hidden; } .giga .wm { transition: transform 1.1s var(--ease); padding: 0 0 .05em; } .js footer:not(.in) .giga .wm { transform: translateY(100%); }
+.fim { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; margin-top: 40px; font-size: 15px; } .cnpj { font-weight: 600; } .redes { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--t2); } .redes a:hover { color: var(--ink); }
+
+.js .reveal { opacity: 0; translate: 0 26px; transition: opacity .7s var(--ease), translate .8s var(--ease); } .js .reveal.in { opacity: 1; translate: 0 0; }
+.g3 > :nth-child(2), .g2 > :nth-child(2n), .pjs > :nth-child(3n+2), .passos > :nth-child(2) { transition-delay: .08s; } .g3 > :nth-child(3), .pjs > :nth-child(3n), .passos > :nth-child(3) { transition-delay: .16s; } .passos > :nth-child(4) { transition-delay: .24s; }
+@media (hover: hover) and (pointer: fine) { .pr:hover .vis { transform: translateY(12px); } .pj:hover .scan img { object-position: 50% 100%; transition: object-position 8s cubic-bezier(.45,0,.55,1); } .marcas:hover .fita { animation-play-state: paused; } .btn:hover { transform: translateY(-1px); } }
+@media (max-width: 900px) {
+  :root { --py: 84px; } nav { display: none; } .head { margin-bottom: 40px; }
+  .g3 { grid-template-columns: 1fr; } .pjs { grid-template-columns: 1fr 1fr; } .passos { grid-template-columns: 1fr 1fr; } .quem, .duv { grid-template-columns: 1fr; gap: 48px; } .duv { gap: 0; }
+  .fr-ex { margin-bottom: 18px; } .notas { padding: 0 6px; gap: 24px; }
+  .fluxo { grid-template-columns: 1fr; padding: 30px 26px; } .fluxo li { padding: 0 0 30px 38px; } .fluxo li:last-child { padding-bottom: 0; } .fluxo li::before { top: 4px; bottom: -4px; left: 8px; right: auto; width: 2px; height: auto; } .js .fluxo li::before { transform: scaleY(0); } .fluxo li::after { top: 4px; }
+  .lado { display: grid; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; } .hero { padding: 108px 0 48px; } .marcas { margin-top: 52px; } .stack { border-radius: 0 0 32px 32px; } #faz { border-radius: 32px; }
+  .g2, .pjs { grid-template-columns: 1fr; } .pjs { gap: 34px; } .pr { padding: 24px 24px 0; } .pr-f { font-size: 24px; } .vis { height: 236px; margin-right: -24px; } .frete { margin-right: 0; height: 262px; padding: 14px 6px; font-size: 13px; } .q, .q-h { gap: 8px; }
+  .passos { grid-template-columns: 1fr; gap: 26px; } .passos li { display: grid; grid-template-columns: 52px 1fr; column-gap: 18px; } .passos .face { width: 52px; grid-row: span 2; margin: 4px 0 0; }
+  .nums dd { font-size: 14px; } .trilha li { grid-template-columns: 102px 1fr; } .firma { gap: 18px; padding: 22px; } .firma .wm { font-size: 38px; } .hero .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .js .reveal { opacity: 1; translate: none; } .js footer:not(.in) .giga .wm { transform: none; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f-olha" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><g fill="var(--eye)"><rect x="39" y="31" width="12" height="27" rx="6"/><rect x="65" y="31" width="12" height="27" rx="6"/></g></symbol>
+  <symbol id="f-pensa" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><g fill="var(--eye)"><rect x="25" y="24" width="12" height="22" rx="6"/><rect x="51" y="24" width="12" height="22" rx="6"/></g></symbol>
+  <symbol id="f-foco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><g fill="var(--eye)"><rect x="29" y="39" width="16" height="10" rx="5"/><rect x="55" y="39" width="16" height="10" rx="5"/></g></symbol>
+  <symbol id="f-feliz" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><path d="M29 49c3-8 13-8 16 0M55 49c3-8 13-8 16 0" fill="none" stroke="var(--eye)" stroke-width="7" stroke-linecap="round"/></symbol>
+</svg>
 
-<div id="scrollBar"></div>
-<div id="cursorGlow"></div>
+<header id="hdr"><div class="wrap">
+  <a href="#topo" class="logo" aria-label="ive."><span class="wm ">ive<svg class="face " viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><g class="look"><g class="blink" fill="var(--eye)"><rect x="31" y="31" width="12" height="27" rx="6"/><rect x="57" y="31" width="12" height="27" rx="6"/></g><path class="smile" d="M29 49c3-8 13-8 16 0M55 49c3-8 13-8 16 0" fill="none" stroke="var(--eye)" stroke-width="7" stroke-linecap="round"/></g></svg></span></a>
+  <nav>
+    <a href="#faz" data-en="What we do">O que faz</a>
+    <a href="#projetos" data-en="Projects">Projetos</a>
+    <a href="#produtos" data-en="Products">Produtos</a>
+    <a href="#quem" data-en="Who we are">Quem faz</a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Mudar para inglês">EN</button>
+  <button class="tema" id="tema" type="button" aria-label="Alternar modo noturno"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+  <a class="btn sm" href="https://wa.me/5512991962238" target="_blank" rel="noopener" data-en="Talk to us">Conversar</a>
+</div></header>
 
-<header id="hdr">
-  <div class="nav-inner">
-    <a href="#" class="nav-logo">kevyn<span class="nav-tld">.dev</span></a>
-    <nav>
-      <a href="#trabalho">Projetos<span class="nav-dot"></span></a>
-      <a href="#faco">O que faço<span class="nav-dot"></span></a>
-      <a href="#experiencia">Experiência<span class="nav-dot"></span></a>
-      <a href="#sobre">Sobre<span class="nav-dot"></span></a>
-      <a href="https://wa.me/5512991962238" class="nav-cta">Contato ↗</a>
-    </nav>
-    <button class="lang-toggle" id="langToggle" type="button" aria-label="Idioma / Language"><span data-l="pt" class="on" title="Português"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#229e45"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#f8e509"/><circle cx="10" cy="7" r="3.1" fill="#2b49a3"/><path d="M7 6.4c2-.5 4.2-.3 6 .7" stroke="#fff" stroke-width=".6" fill="none"/></svg></span><span data-l="en" title="English"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><path d="M0 0h20v1.08H0zM0 2.15h20v1.08H0zM0 4.3h20v1.08H0zM0 6.46h20v1.08H0zM0 8.62h20v1.08H0zM0 10.77h20v1.08H0zM0 12.92h20V14H0z" fill="#b22234"/><rect width="8.5" height="7.54" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.5" cy="1.4" r=".45"/><circle cx="4.2" cy="1.4" r=".45"/><circle cx="6.9" cy="1.4" r=".45"/><circle cx="2.85" cy="3.1" r=".45"/><circle cx="5.55" cy="3.1" r=".45"/><circle cx="1.5" cy="4.8" r=".45"/><circle cx="4.2" cy="4.8" r=".45"/><circle cx="6.9" cy="4.8" r=".45"/><circle cx="2.85" cy="6.4" r=".45"/><circle cx="5.55" cy="6.4" r=".45"/></g></svg></span></button>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar modo noturno">
-      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-  </div>
-</header>
-
-<section class="hero" id="home">
-  <div class="hero-bg"><div class="hero-orb hero-orb-1"></div><div class="hero-orb hero-orb-2"></div></div>
-  <div class="hero-content">
-    <span class="hero-eyebrow"><span class="eyebrow-dot"></span>dev · front-end · integrações · automação</span>
-    <h1>Software que resolve.<br><em>Da tela ao processo.</em></h1>
-    <p class="hero-sub">Sou Kevyn, desenvolvedor web pleno. Construo interfaces, integro sistemas e automatizo processos: sites, lojas, fluxos internos e ferramentas de dados.</p>
-    <div class="hero-actions">
-      <a href="#trabalho" class="btn-primary" id="mainCta">Ver projetos</a>
-      <a href="https://wa.me/5512991962238" class="btn-secondary">Falar comigo ↗</a>
-    </div>
-    <div class="code-card">
-      <div class="code-bar"><i></i><i></i><i></i><span>api/orders-paid.js</span></div>
-<pre><span class="c">// pedido pago → fila → ERP + planilha + aviso</span>
-app.<span class="k">post</span>(<span class="s">'/webhooks/orders-paid'</span>, verifyHmac, <span class="k">async</span> (req, res) => {
-  res.sendStatus(<span class="s">200</span>); <span class="c">// responde rápido, processa depois</span>
-  <span class="k">const</span> id = req.get(<span class="s">'X-Shopify-Webhook-Id'</span>);
-  <span class="k">if</span> (<span class="k">await</span> seen(id)) <span class="k">return</span>; <span class="c">// sem pedido duplicado</span>
-  <span class="k">await</span> queue.add(<span class="s">'order'</span>, normalize(req.body), { retries: <span class="s">5</span> });
-});</pre>
-    </div>
-  </div>
-  <div class="scroll-hint"><span>Rolar</span><div class="scroll-line"></div></div>
-</section>
-
-<section class="stack sec" id="trabalho">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">// projetos</span>
-      <h2 class="big">Em produção.<br><em>Na tela e por trás dela.</em></h2>
-      <p class="lead">Uma parte do que está no ar. Muito do meu trabalho não aparece em print: roda entre sistemas.</p>
-    </div>
-    <div class="work-grid">
-      <a class="work-card reveal" href="https://bisyou.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/bisyou-full.webp" alt="Site Bisyou" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Bisyou</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Tema custom em Liquid, checkout Yampi estabilizado e pedidos sincronizados com o ERP Omie via Shopify Flow.</p><div class="work-tags"><span>Liquid</span><span>Shopify Flow</span><span>Omie API</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://belletonn.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/belletonn-full.webp" alt="Site Belletonn" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Belletonn</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Seletor de família por metafields e templates de produto gerados em lote via Admin GraphQL.</p><div class="work-tags"><span>Metafields</span><span>GraphQL</span><span>Node</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://www.flueshop.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/flueshop-full.webp" alt="Site Flue Shop" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Flue Shop</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Tema próprio com montador de kit em etapas, estado em JS e regras de brinde no carrinho.</p><div class="work-tags"><span>Liquid</span><span>Cart API</span><span>Vanilla JS</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://www.souly.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/souly-full.webp" alt="Site Souly" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Souly</h3><span class="work-plat">Nuvemshop</span></div>
-        <p class="work-desc">Tema Twig novo com seletor de kits e compre junto na PDP. Deploy via CLI.</p><div class="work-tags"><span>Twig</span><span>Nuvemshop CLI</span><span>JS</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://www.savannaahstore.com/" target="_blank" rel="noopener">
-        <div class="shot"><img src="images/savannah.webp" alt="Site Savannah" loading="lazy" width="1440" height="900"></div>
-        <div class="work-meta"><h3 class="work-name">Savannah</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Seções escritas do zero, com schema configurável no editor e zero dependências.</p><div class="work-tags"><span>Liquid</span><span>Schema</span><span>CSS</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://neobodynutrition.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/neobody-full.webp" alt="Site Neobody Nutrition" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Neobody Nutrition</h3><span class="work-plat">Nuvemshop</span></div>
-        <p class="work-desc">PDP com kits e vídeo em HLS adaptativo para caber no limite de arquivo da plataforma.</p><div class="work-tags"><span>Twig</span><span>HLS</span><span>Performance</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://usehiven.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/hiven-full.webp" alt="Site Hiven" loading="lazy" decoding="async" width="960" height="3184"></div>
-        <div class="work-meta"><h3 class="work-name">Hiven</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Linhas, combos e campanhas montados por blocos reutilizáveis no editor.</p><div class="work-tags"><span>Liquid</span><span>Blocks</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://www.basicpro.com.br/" target="_blank" rel="noopener">
-        <div class="shot"><img src="images/basic.webp" alt="Site Basic Pro" loading="lazy" width="1440" height="900"></div>
-        <div class="work-meta"><h3 class="work-name">Basic Pro</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Vídeos estilo stories em tela cheia com quick-add direto no carrinho.</p><div class="work-tags"><span>JS</span><span>Cart API</span><span>Video</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://notmeshoes.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/notme-full.webp" alt="Site Not Me Shoes" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Not Me Shoes</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Loja BR e versão EN para os EUA, a partir do mesmo código-base.</p><div class="work-tags"><span>Liquid</span><span>Multi-loja</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://useferus.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/ferus-full.webp" alt="Site Férus" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Férus</h3><span class="work-plat">Nuvemshop</span></div>
-        <p class="work-desc">Templates de produto por arquivo, bloco de frete compacto e modo campanha.</p><div class="work-tags"><span>Twig</span><span>Templates</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://usebc.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/bc-full.webp" alt="Site Beach &amp; Country" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Beach &amp; Country</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Preço por quantidade calculado no front e ajustes de navegação.</p><div class="work-tags"><span>Liquid</span><span>JS</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://www.usepopfix.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/popfix-full.webp" alt="Site PopFix" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">PopFix</h3><span class="work-plat">Nuvemshop</span></div>
-        <p class="work-desc">PDP enxuta em Twig, com foco em tempo de carga.</p><div class="work-tags"><span>Twig</span><span>Performance</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://mamalovesyou.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/mama-full.webp" alt="Site Mama Loves You" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">Mama Loves You</h3><span class="work-plat">Nuvemshop</span></div>
-        <p class="work-desc">Vitrine de catálogo autoral com navegação por categorias.</p><div class="work-tags"><span>Twig</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-      <a class="work-card reveal" href="https://www.oacessorio.com.br/" target="_blank" rel="noopener">
-        <div class="shot scan"><img src="images/oacessorio-full.webp" alt="Site O Acessório" loading="lazy" decoding="async" width="960" height="3600"></div>
-        <div class="work-meta"><h3 class="work-name">O Acessório</h3><span class="work-plat">Shopify</span></div>
-        <p class="work-desc">Vitrine de lives e campanhas em seções reaproveitáveis.</p><div class="work-tags"><span>Liquid</span><span>Sections</span></div>
-        <span class="work-go">Visitar site <i>↗</i></span>
-      </a>
-    </div>
-    <div class="bts">
-      <div class="bts-head reveal"><h3>Por trás da tela.<br><em>Sem print, mas rodando.</em></h3><p>Integrações, automações e ferramentas internas.</p></div>
-      <div class="bts-card reveal"><span class="bts-kind">// integração</span><h4>Pedidos direto no ERP</h4><p>Pedido pago na loja vira pedido no Omie, sem digitação, com tags e status sincronizados.</p><div class="work-tags"><span>Shopify Flow</span><span>Webhooks</span><span>Omie API</span></div></div>
-      <div class="bts-card reveal"><span class="bts-kind">// automação</span><h4>Fluxos internos de agência</h4><p>Scripts e fluxos que tiraram tarefas manuais da operação e conectaram e-commerce, CRM e planilhas.</p><div class="work-tags"><span>n8n</span><span>Apps Script</span><span>HubSpot</span></div></div>
-      <div class="bts-card reveal"><span class="bts-kind">// dados</span><h4>Métricas de checkout</h4><p>Coleta de dados de checkout e vendas via API, consolidados em relatórios para decisão rápida.</p><div class="work-tags"><span>APIs</span><span>Node</span><span>Sheets</span></div></div>
-      <div class="bts-card reveal"><span class="bts-kind">// ferramenta</span><h4>Painel de monitoramento</h4><p>Um painel que acompanha código, velocidade e mudanças visuais de todos os sites que eu mantenho.</p><div class="work-tags"><span>Node</span><span>Playwright</span><span>Web Vitals</span></div></div>
-      <div class="bts-card reveal"><span class="bts-kind">// automação</span><h4>Páginas geradas em escala</h4><p>Dezenas de templates de produto criados a partir de dados, em vez de um por um no painel.</p><div class="work-tags"><span>Node</span><span>GraphQL</span><span>CLI</span></div></div>
-      <div class="bts-card reveal"><span class="bts-kind">// relatórios</span><h4>Relatórios automáticos</h4><p>Relatórios de desempenho gerados direto dos dados, prontos para enviar ao cliente.</p><div class="work-tags"><span>Python</span><span>PDF</span><span>APIs</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="stack sec sec-alt" id="faco">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">// o que faço</span>
-      <h2 class="big">Quatro frentes.<br><em>Um jeito de trabalhar.</em></h2>
-    </div>
-    <div class="cap">
-      <div class="cap-row reveal">
-        <span class="cap-num">01</span>
-        <h3 class="cap-title">Front-end</h3>
-        <div class="cap-body"><p>Interfaces rápidas, acessíveis e fáceis de manter.</p><ul class="cap-list"><li>Sites, landing pages e temas de e-commerce</li><li>Componentes em HTML, CSS e JavaScript</li><li>Liquid e Twig com schema editável</li><li>Responsivo e testado em iOS, Android e desktop</li></ul></div>
-      </div>
-      <div class="cap-row reveal">
-        <span class="cap-num">02</span>
-        <h3 class="cap-title">Integrações</h3>
-        <div class="cap-body"><p>Sistemas diferentes falando a mesma língua.</p><ul class="cap-list"><li>APIs REST e GraphQL, webhooks</li><li>E-commerce, ERP, CRM e frete conectados</li><li>Shopify, Nuvemshop, Yampi, Olist, Bling, Omie, HubSpot</li><li>Dados de origem e tracking no lugar certo</li></ul></div>
-      </div>
-      <div class="cap-row reveal">
-        <span class="cap-num">03</span>
-        <h3 class="cap-title">Automação</h3>
-        <div class="cap-body"><p>Processo manual vira fluxo. Fluxo vira sistema.</p><ul class="cap-list"><li>Mapeamento de gargalos em processos internos</li><li>Fluxos em n8n e Google Apps Script</li><li>Scripts em Node e Python</li><li>Rotinas agendadas no GitHub Actions</li></ul></div>
-      </div>
-      <div class="cap-row reveal">
-        <span class="cap-num">04</span>
-        <h3 class="cap-title">Dados</h3>
-        <div class="cap-body"><p>Decisão rápida com número confiável.</p><ul class="cap-list"><li>Coleta de dados via API</li><li>Relatórios e planilhas automáticas</li><li>Dashboards em Streamlit</li><li>Tracking com GTM e Meta Pixel</li></ul></div>
-      </div>
-    </div>
-    <div class="stack-groups reveal"><div class="stack-group"><h4>front-end</h4><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Liquid</li><li>Twig</li></ul></div><div class="stack-group"><h4>back e automação</h4><ul><li>Node</li><li>Python</li><li>n8n</li><li>Apps Script</li><li>REST</li><li>GraphQL</li></ul></div><div class="stack-group"><h4>plataformas</h4><ul><li>Shopify</li><li>Nuvemshop</li><li>Yampi</li><li>Olist</li><li>Bling</li><li>Omie</li></ul></div><div class="stack-group"><h4>dados e tracking</h4><ul><li>Google Sheets</li><li>Streamlit</li><li>GTM</li><li>Meta Pixel</li><li>HubSpot</li></ul></div><div class="stack-group"><h4>workflow</h4><ul><li>Git</li><li>GitHub Actions</li><li>Playwright</li><li>Figma</li><li>Vercel</li><li>Notion</li></ul></div></div>
-  </div>
-</section>
-
-<section class="stack sec" id="experiencia">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">// experiência</span>
-      <h2 class="big">Do tema à API.<br><em>Da API ao processo.</em></h2>
-    </div>
-    <div class="xp">
-      <div class="xp-row reveal"><div class="xp-when"><b>● atual</b></div><div><h3 class="xp-role">Desenvolvedor web pleno</h3><div class="xp-org">Wave M Aceleradora</div><ul><li>Temas, componentes e páginas para as lojas da carteira</li><li>Integrações entre loja, checkout e ERP</li><li>Automações e ferramentas internas para o time</li></ul></div></div>
-      <div class="xp-row reveal"><div class="xp-when"><b>● atual</b>em paralelo</div><div><h3 class="xp-role">Desenvolvedor independente</h3><div class="xp-org">kevyn.dev · empresa própria · CNPJ 57.120.167/0001-03</div><ul><li>Projetos por fora, com contrato e nota fiscal</li><li>Front-end, integrações e automações para empresas e e-commerces</li><li>Shopify Partner certificado</li></ul></div></div>
-      <div class="xp-row reveal"><div class="xp-when">ago 2024 — mai 2025</div><div><h3 class="xp-role">Dev de Automação e Processos</h3><div class="xp-org">Vello Aceleradora de E-commerces</div><ul><li>Scripts e fluxos automatizados para processos internos</li><li>Integração de e-commerce, CRMs e sistemas via APIs e webhooks</li><li>Análise de processos e eliminação de gargalos com software</li><li>Sistemas de coleta, análise e relatórios de dados</li></ul></div></div>
-      <div class="xp-row reveal"><div class="xp-when">out 2023 — mai 2024</div><div><h3 class="xp-role">Desenvolvedor front-end</h3><div class="xp-org">Autônomo</div><ul><li>Interfaces responsivas em HTML, CSS e JavaScript</li><li>Boas práticas de usabilidade e design</li><li>Diagnóstico e correção de bugs</li></ul></div></div>
-      <div class="xp-row reveal"><div class="xp-when">dez 2022 — nov 2023</div><div><h3 class="xp-role">Web design e gestão de sites</h3><div class="xp-org">Agência LDO</div><ul><li>Personalização de temas para marca e negócio</li><li>Correção de erros e bugs</li><li>Otimização de conteúdo, imagens e produto</li></ul></div></div>
-    </div>
-    <a class="xp-li reveal" href="https://www.linkedin.com/in/kevyn-jesus-334311288/" target="_blank" rel="noopener">linkedin.com/in/kevyn-jesus ↗</a>
-  </div>
-</section>
-
-<section class="stack sec sec-alt" id="processo">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">// workflow</span>
-      <h2 class="big">Entender, especificar,<br><em>entregar.</em></h2>
-    </div>
-    <div class="steps reveal"><div class="step"><h3>Diagnóstico</h3><p>Leio o código, o processo e os dados antes de propor qualquer coisa.</p></div><div class="step"><h3>Spec</h3><p>Escopo e solução por escrito. Sem surpresa na entrega.</p></div><div class="step"><h3>Build</h3><p>Git, ambiente de teste e nada mexido direto em produção.</p></div><div class="step"><h3>Deploy</h3><p>Publico, documento para o time e acompanho por 3 meses.</p></div></div>
-  </div>
-</section>
-
-<section class="stack sec proof" id="numeros">
-  <div class="wrap">
-    <div class="sec-head center reveal">
-      <span class="eyebrow">// números</span>
-      <h2 class="big">4 anos.<br><em>Muito código no ar.</em></h2>
-    </div>
-  </div>
-  <div class="stats-inner">
-    <div class="stat-item"><div class="stat-num"><span class="counter" data-target="180">180</span>+</div><div class="stat-lbl">Lojas atendidas</div></div>
-    <div class="stat-item"><div class="stat-num"><span class="counter" data-target="60">60</span>+</div><div class="stat-lbl">Landing pages</div></div>
-    <div class="stat-item"><div class="stat-num"><span class="counter" data-target="4">4</span>+</div><div class="stat-lbl">Anos de código</div></div>
-  </div>
-  <div class="clients-band" id="clientes">
-    <div class="carousel-row carousel-row--fwd" id="row1"></div>
-    <div class="carousel-row carousel-row--rev" id="row2"></div>
-  </div>
-</section>
-
-<section class="stack sec" id="sobre">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-text">
-        <span class="eyebrow reveal">Sobre</span>
-        <h2 class="big reveal">Oi, eu sou<br>o Kevyn.</h2>
-        <p class="lead reveal">Desenvolvedor. Comecei no e-commerce e fui descendo a pilha: do tema à API, da API ao processo. Gosto de pegar trabalho manual e transformar em sistema.</p>
-        <div class="certs-list">
-          <div class="cert-row"><div><div class="cert-row-title">Shopify Partner</div><div class="cert-row-sub">Certificação oficial Shopify</div></div><span class="cert-badge">Certificado</span></div>
-          <div class="cert-row"><div><div class="cert-row-title">Front-end</div><div class="cert-row-sub">HTML, CSS, JS, TypeScript, Liquid e Twig</div></div><span class="cert-badge">+4 anos</span></div>
-          <div class="cert-row"><div><div class="cert-row-title">Automação e integrações</div><div class="cert-row-sub">APIs, webhooks, n8n, Node e Python</div></div><span class="cert-badge">Especialidade</span></div>
-        </div>
-        <a class="about-gh reveal" href="https://github.com/iKevyn" target="_blank" rel="noopener">github.com/iKevyn ↗</a>
-      </div>
-      <div class="about-visual">
-        <div class="about-photo-wrap"><div class="photo-inner"><img src="lp/eu.jpg" alt="Kevyn" onerror="this.style.display='none'"></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="stack cta-strip" id="contact">
-  <div class="cta-inner">
-    <h2>Uma interface, uma integração<br><span class="cta-accent">ou um processo manual?</span></h2>
-    <p class="reveal">Manda o contexto. Volto com escopo e prazo.</p>
-    <a href="https://wa.me/5512991962238" class="btn-white reveal">Falar comigo ↗</a>
-  </div>
+<main>
+<section class="hero" id="topo"><div class="wrap">
+  <svg class="face big" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><g class="look"><g class="blink" fill="var(--eye)"><rect x="31" y="31" width="12" height="27" rx="6"/><rect x="57" y="31" width="12" height="27" rx="6"/></g><path class="smile" d="M29 49c3-8 13-8 16 0M55 49c3-8 13-8 16 0" fill="none" stroke="var(--eye)" stroke-width="7" stroke-linecap="round"/></g></svg>
+  <h1 data-en="Your site, live.&lt;br&gt;&lt;span&gt;The rest, on autopilot.&lt;/span&gt;">Seu site no ar.<br><span>O resto no automático.</span></h1>
+  <p class="lead" data-en="ive. builds websites, integrations and automations for stores and companies. You talk directly to the person building it.">A ive. faz sites, integrações e automações para lojas e empresas. Você fala direto com quem faz.</p>
+  <div class="acts"><a class="btn" href="https://wa.me/5512991962238" id="cta" target="_blank" rel="noopener" data-en="Tell us the problem">Contar meu problema</a><a class="btn alt" href="#projetos" data-en="See projects">Ver projetos</a></div>
 </div>
-
-<section class="stack" id="faq">
-  <div class="section-inner">
-    <div class="faq-header reveal">
-      <span class="eyebrow">Perguntas</span>
-      <h2 class="big" style="font-size:clamp(34px,4.6vw,52px)">Perguntas técnicas.</h2>
-    </div>
-    <div class="faq-list">
-        <div class="faq-item"><div class="faq-question"><span>Você só trabalha com e-commerce?</span><div class="faq-icon-wrap"><svg viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div><div class="faq-answer">Não. E-commerce é onde tenho mais estrada, mas também faço sites, landing pages, integrações entre sistemas, automações internas e ferramentas de dados.</div></div>
-        <div class="faq-item"><div class="faq-question"><span>Quais sistemas você já integrou?</span><div class="faq-icon-wrap"><svg viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div><div class="faq-answer">Shopify, Nuvemshop, Yampi, Olist, Bling, Omie, Frenet, HubSpot, Google Sheets, WhatsApp Business e Meta, via APIs e webhooks.</div></div>
-        <div class="faq-item"><div class="faq-question"><span>No-code ou código?</span><div class="faq-icon-wrap"><svg viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div><div class="faq-answer">Os dois. n8n e Apps Script quando resolvem rápido. Node e Python quando precisa de mais controle.</div></div>
-        <div class="faq-item"><div class="faq-question"><span>Você mexe direto em produção?</span><div class="faq-icon-wrap"><svg viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div><div class="faq-answer">Não. Trabalho em ambiente de teste, versionado em Git, e só publico depois de aprovado.</div></div>
-        <div class="faq-item"><div class="faq-question"><span>Trabalha a partir de Figma?</span><div class="faq-icon-wrap"><svg viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div><div class="faq-answer">Sim. Ou com um designer parceiro, se ainda não houver layout.</div></div>
-        <div class="faq-item"><div class="faq-question"><span>Orçamento e suporte?</span><div class="faq-icon-wrap"><svg viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div><div class="faq-answer">Valor fixo, 50% no início e 50% na entrega. 3 meses de suporte inclusos.</div></div>
-    </div>
-  </div>
+<div class="marcas"><div class="fita"><img src="Logos/bisyou.svg" alt="Bisyou"><img src="Logos/belletonn.png" alt="Belletonn"><img src="Logos/flueshop.png" alt="Flue Shop"><img src="Logos/souly.webp" alt="Souly"><img src="Logos/savannah.jpg" alt="Savannah"><img src="Logos/neobody.png" alt="Neobody Nutrition"><img src="Logos/hiven.png" alt="Hiven"><img src="Logos/basic.png" alt="Basic Pro"><img src="Logos/notme.webp.png" alt="Not Me"><img src="Logos/ferus.webp" alt="Férus"><img src="Logos/beach.png" alt="Beach &amp; Country"><img src="Logos/popfix.webp" alt="PopFix"><img src="Logos/mama.webp" alt="Mama Loves You"><img src="Logos/oacessorio.png" alt="O Acessório"><img src="Logos/tangerina.png" alt="Tangerina"><img src="Logos/bisyou.svg" alt="" aria-hidden="true"><img src="Logos/belletonn.png" alt="" aria-hidden="true"><img src="Logos/flueshop.png" alt="" aria-hidden="true"><img src="Logos/souly.webp" alt="" aria-hidden="true"><img src="Logos/savannah.jpg" alt="" aria-hidden="true"><img src="Logos/neobody.png" alt="" aria-hidden="true"><img src="Logos/hiven.png" alt="" aria-hidden="true"><img src="Logos/basic.png" alt="" aria-hidden="true"><img src="Logos/notme.webp.png" alt="" aria-hidden="true"><img src="Logos/ferus.webp" alt="" aria-hidden="true"><img src="Logos/beach.png" alt="" aria-hidden="true"><img src="Logos/popfix.webp" alt="" aria-hidden="true"><img src="Logos/mama.webp" alt="" aria-hidden="true"><img src="Logos/oacessorio.png" alt="" aria-hidden="true"><img src="Logos/tangerina.png" alt="" aria-hidden="true"></div></div>
 </section>
 
+<section class="stack alt" id="faz"><div class="wrap">
+  <div class="head reveal"><h2 data-en="Three areas.&lt;br&gt;&lt;span&gt;One person to call.&lt;/span&gt;">Três frentes.<br><span>Uma pessoa pra chamar.</span></h2></div>
+  <div class="g3"><a class="card fr reveal" href="#projetos"><h3 data-en="Websites">Sites</h3><p class="fr-p" data-en="Store, website or landing page. Fast, on brand and easy to edit.">Loja, site ou landing page. Rápido, com a cara da marca e fácil de editar.</p><p class="fr-ex" data-en="Shopify, Nuvemshop or from scratch.">Shopify, Nuvemshop ou do zero.</p><span class="go"><span data-en="See projects">Ver projetos</span> <i>→</i></span></a><a class="card fr reveal" href="#bastidor"><h3 data-en="Integrations">Integrações</h3><p class="fr-p" data-en="Store, ERP, shipping and spreadsheets talking. Nobody types the same thing twice.">Loja, ERP, frete e planilha conversando. Ninguém digita a mesma coisa duas vezes.</p><p class="fr-ex" data-en="Bling, Omie, Olist, Yampi, HubSpot.">Bling, Omie, Olist, Yampi, HubSpot.</p><span class="go"><span data-en="See how it works">Ver como funciona</span> <i>→</i></span></a><a class="card fr reveal" href="#produtos"><h3 data-en="Automation">Automação</h3><p class="fr-p" data-en="That task someone repeats every day? It becomes a robot.">Sabe aquela tarefa que alguém repete todo dia? Ela vira um robô.</p><p class="fr-ex" data-en="Shipping, reports, first contact.">Frete, relatório, primeiro contato.</p><span class="go"><span data-en="See products">Ver produtos</span> <i>→</i></span></a></div>
+</div></section>
 
-<!-- FOOTER -->
-<footer id="ft">
-  <div class="footer-inner" id="ftIn">
-    <div class="footer-top">
-      <div class="footer-links">
-        <div class="footer-col">
-          <h4>Navegar</h4>
-          <a href="#trabalho">Projetos</a>
-          <a href="#faco">O que faço</a>
-          <a href="#experiencia">Experiência</a>
-          <a href="#sobre">Sobre</a>
-        </div>
-        
-        <div class="footer-col">
-          <h4>Contato</h4>
-          <a href="mailto:kevyn.contacts@gmail.com">kevyn.contacts@gmail.com</a>
-          <a href="https://wa.me/5512991962238" target="_blank">WhatsApp</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Redes</h4>
-          <a href="https://www.linkedin.com/in/kevyn-jesus-334311288/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/iKevyn" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://instagram.com/ikevyn__" target="_blank" rel="noopener">Instagram</a>
-        </div>
+<section class="stack" id="projetos"><div class="wrap">
+  <div class="head reveal"><h2 data-en="Open them&lt;br&gt;&lt;span&gt;and see.&lt;/span&gt;">Dá pra abrir<br><span>e conferir.</span></h2><p class="lead" data-en="Live stores, with a theme, page or feature built here.">Lojas no ar, com tema, página ou função feita por aqui.</p></div>
+  <div class="pjs">
+      <a class="pj reveal" href="https://bisyou.com.br/" target="_blank" rel="noopener"><div class="shot scan"><img src="images/bisyou-full.webp" alt="Site Bisyou" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Bisyou</h3><span>Shopify</span></div><p data-en="A custom theme, and orders that reach the ERP on their own.">Tema sob medida e pedidos que caem sozinhos no ERP.</p></a>
+      <a class="pj reveal" href="https://belletonn.com.br/" target="_blank" rel="noopener"><div class="shot scan"><img src="images/belletonn-full.webp" alt="Site Belletonn" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Belletonn</h3><span>Shopify</span></div><p data-en="A product line selector, and pages created in bulk, not one by one.">Seletor de linha no produto e páginas criadas em lote, não uma a uma.</p></a>
+      <a class="pj reveal" href="https://www.flueshop.com.br/" target="_blank" rel="noopener"><div class="shot scan"><img src="images/flueshop-full.webp" alt="Site Flue Shop" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Flue Shop</h3><span>Shopify</span></div><p data-en="Its own theme, with a step by step bundle builder and gifts in the cart.">Tema próprio, com montador de kit passo a passo e brinde no carrinho.</p></a>
+      <a class="pj reveal" href="https://www.souly.com.br/" target="_blank" rel="noopener"><div class="shot scan"><img src="images/souly-full.webp" alt="Site Souly" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Souly</h3><span>Nuvemshop</span></div><p data-en="A new theme, with bundles and bought together on the product page.">Tema novo, com escolha de kit e compre junto na página do produto.</p></a>
+      <a class="pj reveal" href="https://neobodynutrition.com.br/" target="_blank" rel="noopener"><div class="shot scan"><img src="images/neobody-full.webp" alt="Site Neobody Nutrition" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Neobody Nutrition</h3><span>Nuvemshop</span></div><p data-en="A product page with bundles and video that adapts to the connection.">Página de produto com kits e vídeo que se adapta à conexão.</p></a>
+      <a class="pj reveal" href="https://notmeshoes.com.br/" target="_blank" rel="noopener"><div class="shot scan"><img src="images/notme-full.webp" alt="Site Not Me Shoes" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Not Me Shoes</h3><span>Shopify</span></div><p data-en="One store in Brazil, another in the US. The same codebase.">Uma loja no Brasil, outra nos Estados Unidos. A mesma base.</p></a>
+      <a class="pj" href="https://www.savannaahstore.com/" target="_blank" rel="noopener" hidden><div class="shot"><img src="images/savannah.webp" alt="Site Savannah" loading="lazy" decoding="async" width="1440" height="900"></div><div class="pj-m"><h3>Savannah</h3><span>Shopify</span></div><p data-en="Sections built from scratch, easy to edit.">Seções feitas do zero, fáceis de editar no painel.</p></a>
+      <a class="pj" href="https://usehiven.com.br/" target="_blank" rel="noopener" hidden><div class="shot scan"><img src="images/hiven-full.webp" alt="Site Hiven" loading="lazy" decoding="async" width="960" height="3184"></div><div class="pj-m"><h3>Hiven</h3><span>Shopify</span></div><p data-en="Lines, combos and campaigns built from ready-made blocks.">Linhas, combos e campanhas montados com blocos prontos.</p></a>
+      <a class="pj" href="https://www.basicpro.com.br/" target="_blank" rel="noopener" hidden><div class="shot"><img src="images/basic.webp" alt="Site Basic Pro" loading="lazy" decoding="async" width="1440" height="900"></div><div class="pj-m"><h3>Basic Pro</h3><span>Shopify</span></div><p data-en="Stories-style videos you can buy from.">Vídeos estilo stories, com compra direto por eles.</p></a>
+      <a class="pj" href="https://useferus.com.br/" target="_blank" rel="noopener" hidden><div class="shot scan"><img src="images/ferus-full.webp" alt="Site Férus" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Férus</h3><span>Nuvemshop</span></div><p data-en="Page templates per product, compact shipping and a campaign mode.">Modelos de página por produto, frete compacto e modo campanha.</p></a>
+      <a class="pj" href="https://usebc.com.br/" target="_blank" rel="noopener" hidden><div class="shot scan"><img src="images/bc-full.webp" alt="Site Beach &amp; Country" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Beach &amp; Country</h3><span>Shopify</span></div><p data-en="Quantity pricing, calculated on the spot.">Preço por quantidade calculado na hora.</p></a>
+      <a class="pj" href="https://www.usepopfix.com.br/" target="_blank" rel="noopener" hidden><div class="shot scan"><img src="images/popfix-full.webp" alt="Site PopFix" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>PopFix</h3><span>Nuvemshop</span></div><p data-en="A lean product page, built to load fast.">Página de produto enxuta, pensada pra carregar rápido.</p></a>
+      <a class="pj" href="https://mamalovesyou.com.br/" target="_blank" rel="noopener" hidden><div class="shot scan"><img src="images/mama-full.webp" alt="Site Mama Loves You" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>Mama Loves You</h3><span>Nuvemshop</span></div><p data-en="An original catalog, easy to browse by category.">Catálogo autoral, fácil de navegar por categoria.</p></a>
+      <a class="pj" href="https://www.oacessorio.com.br/" target="_blank" rel="noopener" hidden><div class="shot scan"><img src="images/oacessorio-full.webp" alt="Site O Acessório" loading="lazy" decoding="async" width="960" height="3600"></div><div class="pj-m"><h3>O Acessório</h3><span>Shopify</span></div><p data-en="Live shopping and campaign sections you can reuse.">Vitrine de lives e campanhas que dá pra reaproveitar.</p></a>
       </div>
-    </div>
-    <div class="ft-word" aria-hidden="true"><span style="--i:0">k</span><span style="--i:1">e</span><span style="--i:2">v</span><span style="--i:3">y</span><span style="--i:4">n</span><span style="--i:5" class="tld">.</span><span style="--i:6" class="tld">d</span><span style="--i:7" class="tld">e</span><span style="--i:8" class="tld">v</span></div>
-    <div class="footer-bottom">
-      <span>© 2026 Todos os direitos reservados.</span>
-      <span>CNPJ: 57.120.167/0001-03</span>
-    </div>
+  <button class="btn alt mais" id="mais" type="button" data-en="See 8 more">Ver mais 8</button>
+  <dl class="nums reveal"><div><dt>180+</dt><dd data-en="stores served">lojas atendidas</dd></div><div><dt>60+</dt><dd data-en="landing pages">landing pages</dd></div><div><dt>4+</dt><dd data-en="years of code">anos de código</dd></div></dl>
+</div></section>
+
+<section class="stack alt" id="bastidor"><div class="wrap">
+  <div class="head reveal"><h2 data-en="And what does not show&lt;br&gt;&lt;span&gt;in a screenshot.&lt;/span&gt;">E o que não aparece<br><span>no print.</span></h2><p class="lead" data-en="One paid order, start to finish.&lt;br&gt;Nobody typing.">Um pedido pago, do começo ao fim.<br>Sem ninguém digitando.</p></div>
+  <ol class="fluxo reveal">
+    <li><b data-en="Customer pays">Cliente paga</b><span data-en="in the store">na loja</span></li>
+    <li><b data-en="Order checked">Pedido conferido</b><span data-en="no duplicates">sem duplicar</span></li>
+    <li><b data-en="Reaches the ERP">Entra no ERP</b><span data-en="with status and tags">com status e etiqueta</span></li>
+    <li><b data-en="Team notified">Time avisado</b><span data-en="and the sheet up to date">e planilha em dia</span></li>
+  </ol>
+  <div class="g3 notas">
+    <div class="reveal"><h3 data-en="Reports, ready">Relatório pronto</h3><p data-en="Data turns into a report by itself. Just send it.">Os dados viram relatório sozinhos. É só mandar.</p></div>
+    <div class="reveal"><h3 data-en="Eyes on the sites">Olho nos sites</h3><p data-en="A dashboard tracks speed and changes on every site.">Um painel acompanha a velocidade e as mudanças de cada site.</p></div>
+    <div class="reveal"><h3 data-en="Pages in bulk">Página em lote</h3><p data-en="Dozens of product pages created in one go.">Dezenas de páginas de produto criadas de uma vez.</p></div>
   </div>
-</footer>
+</div></section>
 
-<!-- Float WA -->
-<a href="https://wa.me/5512991962238" class="float-cta" target="_blank" title="WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
+<section class="stack" id="produtos"><div class="wrap">
+  <div class="head reveal"><h2 data-en="A problem that keeps coming back&lt;br&gt;&lt;span&gt;becomes a product.&lt;/span&gt;">Problema que se repete<br><span>vira produto.</span></h2><p class="lead" data-en="Four tools by ive. Each one takes a manual job off your plate.">Quatro ferramentas da ive. Cada uma tira um trabalho manual do caminho.</p></div>
+  <div class="g2">
+      <a class="card pr reveal" id="onigiri" href="https://wa.me/5512991962238?text=Oi%21%20Quero%20conhecer%20o%20Onigiri." target="_blank" rel="noopener">
+        <div class="pr-top"><img src="images/solucoes/onigiri-icon.webp" alt="" width="52" height="52"><div><h3>Onigiri</h3><span data-en="Sales CRM">CRM de vendas</span></div></div>
+        <p class="pr-f" data-en="Finds leads. Starts the chat.">Acha o cliente. Puxa a conversa.</p><p class="pr-d" data-en="Finds leads, reviews each website and keeps WhatsApp in a single pipeline.">Encontra leads, analisa o site de cada um e organiza o WhatsApp num funil só.</p><span class="go"><span data-en="Show me Onigiri">Quero ver o Onigiri</span> <i>↗</i></span>
+        <div class="vis"><img src="images/solucoes/onigiri.webp" alt="Tela do Onigiri com a lista de leads" loading="lazy" decoding="async" width="1400" height="875"></div>
+      </a>
+      <a class="card pr reveal" id="jelly" href="https://wa.me/5512991962238?text=Oi%21%20Quero%20conhecer%20o%20Jelly." target="_blank" rel="noopener">
+        <div class="pr-top"><img src="images/solucoes/jelly-icon.webp" alt="" width="52" height="52"><div><h3>Jelly</h3><span data-en="Online store analytics">Análise de loja virtual</span></div></div>
+        <p class="pr-f" data-en="Shows what sells in the store.">Mostra o que vende na loja.</p><p class="pr-d" data-en="Every banner, pop-up and button: who saw it, who clicked and who bought.">Cada banner, pop-up e botão com quem viu, quem clicou e quem comprou.</p><span class="go"><span data-en="Show me Jelly">Quero ver o Jelly</span> <i>↗</i></span>
+        <div class="vis"><img src="images/solucoes/jelly.webp" alt="Painel do Jelly com as vendas de cada elemento" loading="lazy" decoding="async" width="1400" height="933"></div>
+      </a>
+      <a class="card pr reveal" id="serena" href="https://wa.me/5512991962238?text=Oi%21%20Quero%20conhecer%20a%20Serena." target="_blank" rel="noopener">
+        <div class="pr-top"><span class="onda"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13c3.7-4 7.3-4 11 0s7.3 4 11 0M5 21c3.7-4 7.3-4 11 0s7.3 4 11 0"/></svg></span><div><h3>Serena</h3><span data-en="Automatic shipping">Frete automático</span></div></div>
+        <p class="pr-f" data-en="Nobody quotes shipping again.">Ninguém mais cota frete.</p><p class="pr-d" data-en="Compares carriers, follows your rule and saves the chosen one in Bling.">Compara as transportadoras, segue a sua regra e grava a escolhida no Bling.</p><span class="go"><span data-en="Show me Serena">Quero ver a Serena</span> <i>↗</i></span>
+        <div class="vis frete" aria-hidden="true"><div class="q-h"><b data-en="Sample order">Pedido de exemplo</b><span>Belo Horizonte, MG</span></div><div class="q "><b data-en="Carrier A">Transportadora A</b><span data-en="6 days">6 dias</span><em>R$ 18,40</em></div><div class="q on"><b data-en="Carrier B">Transportadora B</b><span data-en="2 days">2 dias</span><em>R$ 18,90</em></div><div class="q "><b data-en="Carrier C">Transportadora C</b><span data-en="4 days">4 dias</span><em>R$ 24,10</em></div><div class="q-ok"><i></i><span data-en="Chosen and saved to the order">Escolhida e gravada no pedido</span></div></div>
+      </a>
+      <a class="card pr reveal" id="sisifo" href="https://ikevyn.github.io/sisifo/" target="_blank" rel="noopener">
+        <div class="pr-top"><img src="images/solucoes/sisifo-icon.webp" alt="" width="52" height="52"><div><h3>Sísifo</h3><span data-en="Free Mac app">App grátis para Mac</span></div></div>
+        <p class="pr-f" data-en="Your work WhatsApp, in order.">O WhatsApp do trabalho em ordem.</p><p class="pr-d" data-en="Reads your groups, pulls out what people asked of you and sums up the rest in one line.">Lê os grupos, separa o que pediram a você e resume o resto em uma linha.</p><span class="go"><span data-en="Download for free">Baixar grátis</span> <i>↗</i></span>
+        <div class="vis"><img src="images/solucoes/sisifo.webp" alt="Tela do Sísifo com as mensagens separadas por tarefa" loading="lazy" decoding="async" width="1400" height="850"></div>
+      </a>
+      </div>
+</div></section>
 
+<section class="stack alt" id="como"><div class="wrap">
+  <div class="head reveal"><h2 data-en="You see it first.&lt;br&gt;&lt;span&gt;Then it goes live.&lt;/span&gt;">Você vê antes.<br><span>Depois vai pro ar.</span></h2></div>
+  <ol class="passos"><li class="reveal"><svg class="face " viewBox="0 0 100 100" aria-hidden="true"><use href="#f-olha"/></svg><h3 data-en="Talk">Conversa</h3><p data-en="You tell us the problem. We look at the store, the process and the numbers.">Você conta o problema. A gente olha a loja, o processo e os números.</p></li><li class="reveal"><svg class="face " viewBox="0 0 100 100" aria-hidden="true"><use href="#f-pensa"/></svg><h3 data-en="Proposal">Proposta</h3><p data-en="Scope, timeline and price in writing. No surprises at the end.">Escopo, prazo e valor por escrito. Sem surpresa no fim.</p></li><li class="reveal"><svg class="face " viewBox="0 0 100 100" aria-hidden="true"><use href="#f-foco"/></svg><h3 data-en="Preview">Prévia</h3><p data-en="Everything is built on a copy. You see it and approve it before it goes live.">Tudo é feito numa cópia. Você vê e aprova antes de ir pro ar.</p></li><li class="reveal"><svg class="face " viewBox="0 0 100 100" aria-hidden="true"><use href="#f-feliz"/></svg><h3 data-en="Live">No ar</h3><p data-en="Published and explained to your team. With 3 months of support.">Publicado e explicado pro seu time. Com 3 meses de suporte.</p></li></ol>
+</div></section>
+
+<section class="stack" id="quem"><div class="wrap quem">
+  <div>
+    <div class="head reveal"><h2 data-en="Hi, I’m&lt;br&gt;Kevyn.">Oi, eu sou<br>o Kevyn.</h2><p class="lead" data-en="I started out editing store themes. I kept seeing how much manual work sat behind them, so I began automating it. That is how ive. was born.">Comecei mexendo em tema de loja. Fui vendo quanto trabalho manual tinha por trás e passei a automatizar. Daí nasceu a ive.</p></div>
+    <ul class="trilha reveal"><li><span data-en="today">hoje</span><div><b data-en="Founder and developer">Fundador e desenvolvedor</b><small>ive.</small></div></li><li><span data-en="today">hoje</span><div><b data-en="Mid-level web developer">Desenvolvedor web pleno</b><small>Wave M Aceleradora</small></div></li><li><span data-en="2024 to 2025">2024 a 2025</span><div><b data-en="Automation and process developer">Dev de automação e processos</b><small>Vello Aceleradora de E-commerces</small></div></li><li><span data-en="2023 to 2024">2023 a 2024</span><div><b data-en="Front-end developer">Desenvolvedor front-end</b><small><span data-en="Freelance">Autônomo</span></small></div></li><li><span data-en="2022 to 2023">2022 a 2023</span><div><b data-en="Web design and site management">Web design e gestão de sites</b><small>Agência LDO</small></div></li></ul>
+    <p class="links reveal"><a href="https://www.linkedin.com/in/kevyn-jesus-334311288/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/iKevyn" target="_blank" rel="noopener">GitHub ↗</a></p>
+  </div>
+  <div class="lado reveal">
+    <img class="foto" src="lp/eu.jpg" alt="Kevyn" loading="lazy">
+    <div class="card firma"><span class="wm ">ive<svg class="face " viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><g class="look"><g class="blink" fill="var(--eye)"><rect x="31" y="31" width="12" height="27" rx="6"/><rect x="57" y="31" width="12" height="27" rx="6"/></g><path class="smile" d="M29 49c3-8 13-8 16 0M55 49c3-8 13-8 16 0" fill="none" stroke="var(--eye)" stroke-width="7" stroke-linecap="round"/></g></svg></span><p><b>CNPJ 57.120.167/0001-03</b><span data-en="Contract and invoice on every project. Certified Shopify Partner.">Contrato e nota fiscal em todo projeto. Shopify Partner certificado.</span></p></div>
+    <p class="tec" data-en="HTML, CSS, JavaScript, TypeScript, Liquid, Twig, Node, Python, n8n, Apps Script, REST and GraphQL.">HTML, CSS, JavaScript, TypeScript, Liquid, Twig, Node, Python, n8n, Apps Script, REST e GraphQL.</p>
+  </div>
+</div></section>
+
+<section class="stack alt" id="duvidas"><div class="wrap duv">
+  <div class="head reveal"><h2 data-en="Before you&lt;br&gt;&lt;span&gt;reach out.&lt;/span&gt;">Antes de<br><span>chamar.</span></h2></div>
+  <div><details class="reveal"><summary><span data-en="Do you only work with online stores?">Só trabalha com loja virtual?</span><i></i></summary><p data-en="No. That is where we have the most mileage, but we also build websites, landing pages, integrations and internal tools.">Não. É onde tem mais estrada, mas também faz site, landing page, integração e ferramenta interna.</p></details><details class="reveal"><summary><span data-en="Which systems can you integrate?">Quais sistemas dá pra integrar?</span><i></i></summary><p data-en="So far: Shopify, Nuvemshop, Yampi, Olist, Bling, Omie, Frenet, HubSpot, Google Sheets, WhatsApp and Meta. Using another one? Tell me which.">Já passaram por aqui Shopify, Nuvemshop, Yampi, Olist, Bling, Omie, Frenet, HubSpot, Google Sheets, WhatsApp e Meta. Usa outro? Me fala qual.</p></details><details class="reveal"><summary><span data-en="Do you work directly on the live site?">Mexe direto no site que está no ar?</span><i></i></summary><p data-en="No. Everything is done on a copy. It only goes live after you approve it.">Não. Tudo é feito numa cópia. Você aprova e só então publica.</p></details><details class="reveal"><summary><span data-en="I already have a Figma layout. Does that work?">Já tenho o layout no Figma. Serve?</span><i></i></summary><p data-en="It does. And if you do not have one yet, a partner designer joins in.">Serve. E se ainda não tiver, entra um designer parceiro.</p></details><details class="reveal"><summary><span data-en="How does payment work?">Como funciona o pagamento?</span><i></i></summary><p data-en="Projects have a fixed price, with a contract and invoice. Half upfront, half on delivery.">Projeto tem valor fixo, com contrato e nota fiscal. Metade no início, metade na entrega.</p></details></div>
+</div></section>
+
+<section class="stack azul" id="contato"><div class="wrap">
+  <svg class="face mid" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><g class="look"><g class="blink" fill="var(--eye)"><rect x="31" y="31" width="12" height="27" rx="6"/><rect x="57" y="31" width="12" height="27" rx="6"/></g><path class="smile" d="M29 49c3-8 13-8 16 0M55 49c3-8 13-8 16 0" fill="none" stroke="var(--eye)" stroke-width="7" stroke-linecap="round"/></g></svg>
+  <h2 data-en="What is taking up&lt;br&gt;your time?">O que está tomando<br>o seu tempo?</h2>
+  <p class="lead" data-en="Tell me in one message. I’ll come back with scope and timeline.">Me conta em uma mensagem. Volto com escopo e prazo.</p>
+  <div class="acts"><a class="btn" href="https://wa.me/5512991962238" target="_blank" rel="noopener" data-en="Message on WhatsApp">Chamar no WhatsApp</a><a class="mail" href="mailto:ive.dev.br@gmail.com">ive.dev.br@gmail.com</a></div>
+</div></section>
+</main>
+
+<footer id="ft"><div class="wrap">
+  <div class="giga" aria-hidden="true"><span class="wm ">ive<svg class="face " viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--dot)"/><g class="look"><g class="blink" fill="var(--eye)"><rect x="31" y="31" width="12" height="27" rx="6"/><rect x="57" y="31" width="12" height="27" rx="6"/></g><path class="smile" d="M29 49c3-8 13-8 16 0M55 49c3-8 13-8 16 0" fill="none" stroke="var(--eye)" stroke-width="7" stroke-linecap="round"/></g></svg></span></div>
+  <div class="fim"><span class="cnpj">ive. · CNPJ 57.120.167/0001-03</span><span class="redes"><a href="mailto:ive.dev.br@gmail.com">E-mail</a><a href="https://wa.me/5512991962238" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/ikevyn__" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/kevyn-jesus-334311288/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/iKevyn" target="_blank" rel="noopener">GitHub</a></span></div>
+</div></footer>
 <script>
-/* ── IDIOMA PT / EN ── */
-(function () {
-  const EN = {
-    'Projetos': 'Work', 'O que faço': 'What I do', 'Experiência': 'Experience', 'Sobre': 'About', 'Contato ↗': 'Contact ↗',
-    'dev · front-end · integrações · automação': 'dev · front-end · integrations · automation',
-    'Sou Kevyn, desenvolvedor web pleno. Construo interfaces, integro sistemas e automatizo processos: sites, lojas, fluxos internos e ferramentas de dados.': 'I’m Kevyn, a mid-level web developer. I build interfaces, connect systems and automate processes: websites, stores, internal workflows and data tools.',
-    'Ver projetos': 'See work', 'Falar comigo ↗': 'Get in touch ↗', 'Rolar': 'Scroll',
-    '// pedido pago → ERP + planilha + aviso no time': '// order paid → ERP + sheet + team alert',
-    '// projetos': '// work',
-    'Em produção.': 'In production.', 'Na tela e por trás dela.': 'On screen and behind it.',
-    'Uma parte do que está no ar. Muito do meu trabalho não aparece em print: roda entre sistemas.': 'Some of what’s live. Much of my work never shows up in a screenshot: it runs between systems.',
-    'Visitar site': 'Visit site',
-    'Tema custom em Liquid, checkout Yampi estabilizado e pedidos sincronizados com o ERP Omie via Shopify Flow.': 'Custom Liquid theme, a stabilized Yampi checkout and orders synced to the Omie ERP via Shopify Flow.',
-    'Seletor de família por metafields e templates de produto gerados em lote via Admin GraphQL.': 'Product family selector built on metafields, with product templates generated in bulk via the Admin GraphQL API.',
-    'Tema próprio com montador de kit em etapas, estado em JS e regras de brinde no carrinho.': 'Own theme with a step-by-step bundle builder, JS state and free-gift rules in the cart.',
-    'Tema Twig novo com seletor de kits e compre junto na PDP. Deploy via CLI.': 'New Twig theme with a bundle selector and frequently-bought-together on the PDP. Deployed via CLI.',
-    'Seções escritas do zero, com schema configurável no editor e zero dependências.': 'Sections written from scratch, configurable in the editor, with zero dependencies.',
-    'PDP com kits e vídeo em HLS adaptativo para caber no limite de arquivo da plataforma.': 'PDP with bundles and adaptive HLS video to fit the platform’s file size limit.',
-    'Linhas, combos e campanhas montados por blocos reutilizáveis no editor.': 'Product lines, combos and campaigns built from reusable editor blocks.',
-    'Vídeos estilo stories em tela cheia com quick-add direto no carrinho.': 'Full-screen stories-style videos with quick-add straight to the cart.',
-    'Loja BR e versão EN para os EUA, a partir do mesmo código-base.': 'A Brazilian store and an English US version, from the same codebase.',
-    'Templates de produto por arquivo, bloco de frete compacto e modo campanha.': 'File-based product templates, a compact shipping block and a campaign mode.',
-    'Preço por quantidade calculado no front e ajustes de navegação.': 'Quantity pricing calculated on the front end, plus navigation tweaks.',
-    'PDP enxuta em Twig, com foco em tempo de carga.': 'A lean Twig PDP, focused on load time.',
-    'Vitrine de catálogo autoral com navegação por categorias.': 'A custom catalog showcase with category navigation.',
-    'Vitrine de lives e campanhas em seções reaproveitáveis.': 'Live shopping and campaign showcases in reusable sections.',
-    'Multi-loja': 'Multi-store',
-    'Por trás da tela.': 'Behind the screen.', 'Sem print, mas rodando.': 'No screenshot. Still running.',
-    'Integrações, automações e ferramentas internas.': 'Integrations, automations and internal tools.',
-    '// integração': '// integration', '// automação': '// automation', '// dados': '// data', '// ferramenta': '// tool', '// relatórios': '// reports',
-    'Pedidos direto no ERP': 'Orders straight into the ERP',
-    'Pedido pago na loja vira pedido no Omie, sem digitação, com tags e status sincronizados.': 'A paid order in the store becomes an order in Omie. No typing, with tags and status in sync.',
-    'Fluxos internos de agência': 'Agency internal workflows',
-    'Scripts e fluxos que tiraram tarefas manuais da operação e conectaram e-commerce, CRM e planilhas.': 'Scripts and workflows that took manual tasks off the team and connected e-commerce, CRM and spreadsheets.',
-    'Métricas de checkout': 'Checkout metrics',
-    'Coleta de dados de checkout e vendas via API, consolidados em relatórios para decisão rápida.': 'Checkout and sales data pulled via API and rolled into reports for fast decisions.',
-    'Painel de monitoramento': 'Monitoring dashboard',
-    'Um painel que acompanha código, velocidade e mudanças visuais de todos os sites que eu mantenho.': 'A dashboard that tracks code, speed and visual changes across every site I maintain.',
-    'Páginas geradas em escala': 'Pages generated at scale',
-    'Dezenas de templates de produto criados a partir de dados, em vez de um por um no painel.': 'Dozens of product templates created from data instead of one by one in the admin.',
-    'Relatórios automáticos': 'Automated reports',
-    'Relatórios de desempenho gerados direto dos dados, prontos para enviar ao cliente.': 'Performance reports generated straight from the data, ready to send to the client.',
-    '// o que faço': '// what I do',
-    'Quatro frentes.': 'Four areas.', 'Um jeito de trabalhar.': 'One way of working.',
-    'Integrações': 'Integrations', 'Automação': 'Automation', 'Dados': 'Data',
-    'Interfaces rápidas, acessíveis e fáceis de manter.': 'Fast, accessible, easy-to-maintain interfaces.',
-    'Sites, landing pages e temas de e-commerce': 'Websites, landing pages and e-commerce themes',
-    'Componentes em HTML, CSS e JavaScript': 'Components in HTML, CSS and JavaScript',
-    'Liquid e Twig com schema editável': 'Liquid and Twig with editable schema',
-    'Responsivo e testado em iOS, Android e desktop': 'Responsive and tested on iOS, Android and desktop',
-    'Sistemas diferentes falando a mesma língua.': 'Different systems speaking the same language.',
-    'APIs REST e GraphQL, webhooks': 'REST and GraphQL APIs, webhooks',
-    'E-commerce, ERP, CRM e frete conectados': 'E-commerce, ERP, CRM and shipping, connected',
-    'Dados de origem e tracking no lugar certo': 'Source data and tracking in the right place',
-    'Processo manual vira fluxo. Fluxo vira sistema.': 'Manual process becomes a workflow. Workflow becomes a system.',
-    'Mapeamento de gargalos em processos internos': 'Mapping bottlenecks in internal processes',
-    'Fluxos em n8n e Google Apps Script': 'Workflows in n8n and Google Apps Script',
-    'Scripts em Node e Python': 'Scripts in Node and Python',
-    'Rotinas agendadas no GitHub Actions': 'Scheduled jobs on GitHub Actions',
-    'Decisão rápida com número confiável.': 'Fast decisions on numbers you can trust.',
-    'Coleta de dados via API': 'Data collection via API',
-    'Relatórios e planilhas automáticas': 'Automated reports and spreadsheets',
-    'Dashboards em Streamlit': 'Dashboards in Streamlit',
-    'Tracking com GTM e Meta Pixel': 'Tracking with GTM and Meta Pixel',
-    'back e automação': 'back end & automation', 'plataformas': 'platforms', 'dados e tracking': 'data & tracking',
-    '// experiência': '// experience',
-    'Do tema à API.': 'From theme to API.', 'Da API ao processo.': 'From API to process.',
-    '● atual': '● current', 'em paralelo': 'in parallel',
-    'Desenvolvedor': 'Developer',
-    'Desenvolvedor web pleno': 'Mid-level web developer',
-    'Temas, componentes e páginas para as lojas da carteira': 'Themes, components and pages for the client stores',
-    'Integrações entre loja, checkout e ERP': 'Integrations between store, checkout and ERP',
-    'Automações e ferramentas internas para o time': 'Automations and internal tools for the team',
-    'Desenvolvedor independente': 'Independent developer',
-    'kevyn.dev · empresa própria · CNPJ 57.120.167/0001-03': 'kevyn.dev · own company · CNPJ 57.120.167/0001-03',
-    'Projetos por fora, com contrato e nota fiscal': 'Freelance projects, under contract and properly invoiced',
-    'Front-end, integrações e automações para empresas e e-commerces': 'Front-end, integrations and automations for companies and online stores',
-    'Shopify Partner certificado': 'Certified Shopify Partner',
-    'ago 2024 — mai 2025': 'Aug 2024 — May 2025', 'out 2023 — mai 2024': 'Oct 2023 — May 2024', 'dez 2022 — nov 2023': 'Dec 2022 — Nov 2023',
-    'Dev de Automação e Processos': 'Automation & Process Developer',
-    'Vello Aceleradora de E-commerces': 'Vello E-commerce Accelerator',
-    'Scripts e fluxos automatizados para processos internos': 'Automated scripts and workflows for internal processes',
-    'Integração de e-commerce, CRMs e sistemas via APIs e webhooks': 'Integrating e-commerce, CRMs and systems via APIs and webhooks',
-    'Análise de processos e eliminação de gargalos com software': 'Process analysis and removing bottlenecks with software',
-    'Sistemas de coleta, análise e relatórios de dados': 'Systems for data collection, analysis and reporting',
-    'Desenvolvedor front-end': 'Front-end developer', 'Autônomo': 'Freelance',
-    'Interfaces responsivas em HTML, CSS e JavaScript': 'Responsive interfaces in HTML, CSS and JavaScript',
-    'Boas práticas de usabilidade e design': 'Usability and design best practices',
-    'Diagnóstico e correção de bugs': 'Bug diagnosis and fixing',
-    'Web design e gestão de sites': 'Web design and site management',
-    'Agência LDO': 'LDO Agency',
-    'Personalização de temas para marca e negócio': 'Theme customization for brand and business',
-    'Correção de erros e bugs': 'Fixing errors and bugs',
-    'Otimização de conteúdo, imagens e produto': 'Content, image and product optimization',
-    'Entender, especificar,': 'Understand, specify,', 'entregar.': 'deliver.',
-    'Diagnóstico': 'Diagnosis',
-    'Leio o código, o processo e os dados antes de propor qualquer coisa.': 'I read the code, the process and the data before proposing anything.',
-    'Escopo e solução por escrito. Sem surpresa na entrega.': 'Scope and solution in writing. No surprises at delivery.',
-    'Git, ambiente de teste e nada mexido direto em produção.': 'Git, a staging environment and nothing touched directly in production.',
-    'Publico, documento para o time e acompanho por 3 meses.': 'I ship, document it for the team and stay on for 3 months.',
-    '// números': '// numbers',
-    '4 anos.': '4 years.', 'Muito código no ar.': 'A lot of code in production.',
-    'Lojas atendidas': 'Stores served', 'Anos de código': 'Years of code',
-    'Oi, eu sou': 'Hi, I’m', 'o Kevyn.': 'Kevyn.',
-    'Desenvolvedor. Comecei no e-commerce e fui descendo a pilha: do tema à API, da API ao processo. Gosto de pegar trabalho manual e transformar em sistema.': 'Developer. I started in e-commerce and worked my way down the stack: from theme to API, from API to process. I like taking manual work and turning it into a system.',
-    'Certificação oficial Shopify': 'Official Shopify certification', 'Certificado': 'Certified',
-    'HTML, CSS, JS, TypeScript, Liquid e Twig': 'HTML, CSS, JS, TypeScript, Liquid and Twig',
-    '+4 anos': '4+ years',
-    'Automação e integrações': 'Automation and integrations',
-    'APIs, webhooks, n8n, Node e Python': 'APIs, webhooks, n8n, Node and Python',
-    'Especialidade': 'Specialty',
-    'Manda o contexto. Volto com escopo e prazo.': 'Send me the context. I’ll come back with scope and timeline.',
-    'Perguntas': 'Questions', 'Perguntas técnicas.': 'Technical questions.',
-    'Você só trabalha com e-commerce?': 'Do you only work with e-commerce?',
-    'Não. E-commerce é onde tenho mais estrada, mas também faço sites, landing pages, integrações entre sistemas, automações internas e ferramentas de dados.': 'No. E-commerce is where I have the most mileage, but I also build websites, landing pages, system integrations, internal automations and data tools.',
-    'Quais sistemas você já integrou?': 'Which systems have you integrated?',
-    'Shopify, Nuvemshop, Yampi, Olist, Bling, Omie, Frenet, HubSpot, Google Sheets, WhatsApp Business e Meta, via APIs e webhooks.': 'Shopify, Nuvemshop, Yampi, Olist, Bling, Omie, Frenet, HubSpot, Google Sheets, WhatsApp Business and Meta, via APIs and webhooks.',
-    'No-code ou código?': 'No-code or code?',
-    'Os dois. n8n e Apps Script quando resolvem rápido. Node e Python quando precisa de mais controle.': 'Both. n8n and Apps Script when they solve it fast. Node and Python when it needs more control.',
-    'Você mexe direto em produção?': 'Do you work directly in production?',
-    'Não. Trabalho em ambiente de teste, versionado em Git, e só publico depois de aprovado.': 'No. I work in a staging environment, versioned in Git, and only ship after approval.',
-    'Trabalha a partir de Figma?': 'Can you work from Figma?',
-    'Sim. Ou com um designer parceiro, se ainda não houver layout.': 'Yes. Or with a partner designer, if there’s no layout yet.',
-    'Orçamento e suporte?': 'Pricing and support?',
-    'Valor fixo, 50% no início e 50% na entrega. 3 meses de suporte inclusos.': 'Fixed price, 50% upfront and 50% on delivery. 3 months of support included.',
-    'Navegar': 'Navigate', 'Contato': 'Contact', 'Redes': 'Social',
-    '© 2026 Todos os direitos reservados.': '© 2026 All rights reserved.'
-  };
-  /* títulos animados: trocados inteiros (o script de animação quebra em palavras/letras) */
-  const HTML_EN = {
-    '.hero h1': 'Software that works.<br><em>From screen to process.</em>',
-    '.cta-strip h2': 'An interface, an integration<br><span class="cta-accent">or a manual process?</span>'
-  };
-  const ATTR_EN = {
-    'Alternar modo noturno': 'Toggle dark mode',
-    'Kevyn, desenvolvedor web pleno. Front-end, integrações via API, automação de processos e dados. Shopify Partner certificado.': 'Kevyn, mid-level web developer. Front-end, API integrations, process automation and data. Certified Shopify Partner.',
-    'ive. — Kevyn, desenvolvedor web pleno': 'ive. — Kevyn, mid-level web developer'
-  };
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const guarda = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-  const html = document.documentElement;
-  const nodes = [];
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: n => (n.parentNode.closest('script,style,.hero h1,.cta-strip h2') ? NodeFilter.FILTER_REJECT : (EN[n.nodeValue.trim()] ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP))
-  });
-  while (walker.nextNode()) { const n = walker.currentNode; nodes.push([n, n.nodeValue]); }
-  const htmlEls = Object.keys(HTML_EN).map(s => { const el = document.querySelector(s); return el && [el, el.innerHTML, HTML_EN[s]]; }).filter(Boolean);
-  const attrs = [];
-  document.querySelectorAll('[aria-label],[alt],[title],meta[name="description"]').forEach(el => {
-    ['aria-label', 'content'].forEach(a => { const v = el.getAttribute(a); if (v && ATTR_EN[v]) attrs.push([el, a, v]); });
-  });
-  const titlePT = document.title;
-
-  let first = true;
-  function apply(lang) {
+  /* idioma: o português está no HTML, o inglês em data-en */
+  const txt = $$('[data-en]').map(el => [el, el.innerHTML, el.dataset.en]), tituloPT = document.title;
+  let lang = 'pt'; try { if (localStorage.getItem('ive-lang') === 'en') lang = 'en'; } catch (e) {}
+  const idioma = () => {
     const en = lang === 'en';
-    html.lang = en ? 'en' : 'pt-BR';
-    nodes.forEach(([n, pt]) => { const t = pt.trim(); n.nodeValue = en ? pt.replace(t, EN[t]) : pt; });
-    attrs.forEach(([el, a, pt]) => el.setAttribute(a, en ? ATTR_EN[pt] : pt));
-    document.title = en ? ATTR_EN[titlePT] || titlePT : titlePT;
-    /* no 1º carregamento a animação ainda vai quebrar o texto; depois troca o HTML já visível */
-    htmlEls.forEach(([el, pt, enHTML]) => {
-      if (first) { el.innerHTML = en ? enHTML : pt; return; }
-      el.innerHTML = en ? enHTML : pt;
-      el.classList.add('i18n-static');
-    });
-    document.querySelectorAll('.lang-toggle [data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === lang));
-    first = false;
-  }
-
-  let lang = 'pt';
-  try { lang = localStorage.getItem('ive-lang') || ''; } catch (e) {}
-  if (lang !== 'pt' && lang !== 'en') lang = 'pt';
-  apply(lang);
-
-  document.getElementById('langToggle').addEventListener('click', () => {
-    lang = lang === 'pt' ? 'en' : 'pt';
-    try { localStorage.setItem('ive-lang', lang); } catch (e) {}
-    apply(lang);
-  });
-})();
-</script>
-<script>
-/* ── SCROLL PROGRESS ── */
-const scrollBar = document.getElementById('scrollBar');
-window.addEventListener('scroll', () => {
-  scrollBar.style.width = (window.scrollY / (document.documentElement.scrollHeight - innerHeight) * 100) + '%';
-}, { passive: true });
-
-/* ── NAV SCROLL STATE ── */
-const hdr = document.getElementById('hdr');
-window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 40), { passive: true });
-
-/* ── CURSOR GLOW (desktop) ── */
-const glow = document.getElementById('cursorGlow');
-if (matchMedia('(pointer:fine)').matches) {
-  document.addEventListener('mousemove', e => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top  = e.clientY + 'px';
-    glow.style.opacity = '1';
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => glow.style.opacity = '0');
-}
-
-/* ── HERO WORD-BY-WORD REVEAL ── */
-(function () {
-  const h1 = document.querySelector('.hero h1');
-  if (!h1) return;
-  h1.style.opacity = '1';
-  h1.style.animation = 'none';
-
-  function wrapWords(node, delayRef) {
-    if (node.nodeType === 3) {
-      const words = node.textContent.split(/(\s+)/);
-      const frag = document.createDocumentFragment();
-      words.forEach(w => {
-        if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
-        delayRef.v += 0.065;
-        const outer = document.createElement('span');
-        outer.className = 'hero-word';
-        const inner = document.createElement('span');
-        inner.className = 'hero-word-inner';
-        inner.style.animationDelay = delayRef.v + 's';
-        inner.textContent = w;
-        outer.appendChild(inner);
-        frag.appendChild(outer);
-      });
-      node.parentNode.replaceChild(frag, node);
-    } else if (node.nodeType === 1 && node.nodeName !== 'BR') {
-      Array.from(node.childNodes).forEach(c => wrapWords(c, delayRef));
-    }
-  }
-
-  const delay = { v: 0.28 };
-  Array.from(h1.childNodes).forEach(c => wrapWords(c, delay));
-})();
-
-/* ── HERO PARALLAX (light) ── */
-(function () {
-  const hero = document.querySelector('.hero');
-  window.addEventListener('scroll', () => {
-    const p = Math.min(scrollY / 480, 1);
-    hero.style.transform = `translateY(${scrollY * 0.18}px) scale(${1 - p * 0.025})`;
-    hero.style.opacity   = '' + (1 - p * 0.5);
-    hero.style.filter    = `blur(${p * 4}px)`;
-  }, { passive: true });
-})();
-/* ── CAROUSEL ── */
-const clients = [
-  { src: 'Logos/bisyou.svg',     alt: 'Bisyou' },
-  { src: 'Logos/belletonn.png',  alt: 'Belletonn' },
-  { src: 'Logos/flueshop.png',   alt: 'Flue Shop' },
-  { src: 'Logos/souly.webp',     alt: 'Souly' },
-  { src: 'Logos/savannah.jpg',   alt: 'Savannah' },
-  { src: 'Logos/neobody.png',    alt: 'Neobody Nutrition' },
-  { src: 'Logos/hiven.png',      alt: 'Hiven' },
-  { src: 'Logos/basic.png',      alt: 'Basic Pro' },
-  { src: 'Logos/notme.webp.png', alt: 'Not Me' },
-  { src: 'Logos/ferus.webp',     alt: 'Férus' },
-  { src: 'Logos/beach.png',      alt: 'Beach & Country' },
-  { src: 'Logos/popfix.webp',    alt: 'PopFix' },
-  { src: 'Logos/mama.webp',      alt: 'Mama Loves You' },
-  { src: 'Logos/oacessorio.png', alt: 'O Acessório' },
-  { src: 'Logos/tangerina.png',  alt: 'Tangerina' },
-];
-
-function buildRow(el, items) {
-  el.innerHTML = [...items, ...items].map(c =>
-    `<div class="logo-card"><div class="logo-inner"><img src="${c.src}" alt="${c.alt}" loading="lazy"></div></div>`
-  ).join('');
-}
-
-buildRow(document.getElementById('row1'), clients.slice(0, 8));
-buildRow(document.getElementById('row2'), clients.slice(8));
-/* ── COUNTER ANIMATION ── */
-function animCount(el) {
-  const target = parseInt(el.dataset.target);
-  const dur = 1200, step = 16;
-  const inc = target / (dur / step);
-  let current = 0;
-  const timer = setInterval(() => {
-    current = Math.min(current + inc, target);
-    el.textContent = Math.round(current);
-    if (current >= target) clearInterval(timer);
-  }, step);
-}
-
-/* ── INTERSECTION OBSERVER ── */
-document.querySelectorAll('.counter').forEach(c => c.textContent = '0');
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('revealed');
-    const c = e.target.querySelector('.counter');
-    if (c) animCount(c);
-    io.unobserve(e.target);
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll(
-  '.reveal, .stat-item, .cert-row, .about-visual, .faq-item, .cta-strip p, .btn-white, .clients-header'
-).forEach(el => io.observe(el));
-
-/* ── BENTO CARD 3D TILT + FEATURE LIST STAGGER ── */
-const cardObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('card-vis'); cardObs.unobserve(e.target); }
-  });
-}, { threshold: 0.22 });
-
-document.querySelectorAll('.bento-card').forEach(card => {
-  cardObs.observe(card);
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width  - 0.5;
-    const y = (e.clientY - r.top)  / r.height - 0.5;
-    card.style.transform = `perspective(800px) rotateY(${x * 5}deg) rotateX(${-y * 4}deg) translateZ(6px)`;
-  });
-  card.addEventListener('mouseleave', () => card.style.transform = '');
-});
-
-/* ── CTA CHAR REVEAL (word-safe) ── */
-(function () {
-  const h2 = document.querySelector('.cta-strip h2');
-  if (!h2) return;
-
-  function charWrap(node, delayRef) {
-    if (node.nodeType === 3) {
-      // Split by words, keeping spaces
-      const parts = node.textContent.split(/(\s+)/);
-      const frag = document.createDocumentFragment();
-
-      parts.forEach(part => {
-        if (!part.trim()) {
-          // It's whitespace — just add a space text node
-          frag.appendChild(document.createTextNode('\u00a0'));
-          return;
-        }
-        // Wrap the whole word in a no-break container
-        const wordWrap = document.createElement('span');
-        wordWrap.className = 'cta-word';
-
-        // Then wrap each character inside that word
-        [...part].forEach(ch => {
-          delayRef.v += 0.03;
-          const sp = document.createElement('span');
-          sp.className = 'cta-char';
-          sp.style.transitionDelay = delayRef.v + 's';
-          sp.textContent = ch;
-          wordWrap.appendChild(sp);
-        });
-
-        frag.appendChild(wordWrap);
-      });
-
-      node.parentNode.replaceChild(frag, node);
-
-    } else if (node.nodeType === 1) {
-      Array.from(node.childNodes).forEach(c => charWrap(c, delayRef));
-    }
-  }
-
-  charWrap(h2, { v: 0 });
-
-  new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        document.querySelector('.cta-strip').classList.add('cta-on');
-        obs.disconnect();
-      }
-    });
-  }, { threshold: 0.35 }).observe(h2);
-})();
-
-/* ── NAV ACTIVE SECTION DOT ── */
-(function () {
-  const links = document.querySelectorAll('nav a[href^="#"]:not(.nav-cta)');
-  const secs  = [...document.querySelectorAll('section[id], div[id]')];
-  const secObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.remove('active'));
-      const m = document.querySelector(`nav a[href="#${e.target.id}"]`);
-      if (m) m.classList.add('active');
-    });
-  }, { threshold: 0.45 });
-  secs.forEach(s => secObs.observe(s));
-})();
-
-/* ── SMOOTH SCROLL ── */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
-  });
-});
-
-/* ── MODO NOTURNO ── */
-(function () {
-  const btn = document.getElementById('themeToggle');
-  const meta = document.getElementById('metaTheme');
-  const set = (t) => {
-    document.documentElement.setAttribute('data-theme', t);
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#000000' : '#ffffff');
-    btn.setAttribute('aria-pressed', String(t === 'dark'));
+    root.lang = en ? 'en' : 'pt-BR';
+    txt.forEach(([el, p, e]) => { el.innerHTML = en ? e : p; });
+    document.title = en ? 'ive. · websites, integrations and automation' : tituloPT;
+    $('#lang').textContent = en ? 'PT' : 'EN'; $('#lang').setAttribute('aria-label', en ? 'Switch to Portuguese' : 'Mudar para inglês');
   };
-  set(document.documentElement.getAttribute('data-theme') || 'light');
-  btn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    set(next);
-    try { localStorage.setItem('ive-theme', next); } catch (e) {}
-  });
-})();
+  if (lang === 'en') idioma();
+  $('#lang').onclick = () => { lang = lang === 'en' ? 'pt' : 'en'; guarda('ive-lang', lang); idioma(); };
 
-/* ── RODAPÉ: SOBE COM A ROLAGEM + MARCA LETRA A LETRA ── */
-(function () {
-  const ft = document.getElementById('ft'), inner = document.getElementById('ftIn');
-  const word = ft && ft.querySelector('.ft-word');
-  if (!ft) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ft.classList.add('in'); return; }
-  let last = -1;
-  const run = () => {
-    const vh = innerHeight, r = ft.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (vh - r.top) / Math.min(vh * 0.85, r.height)));
-    if (word && p > 0 && !ft.classList.contains('in') && word.getBoundingClientRect().top < vh * 0.95) ft.classList.add('in');
-    if (p === last) return;
-    last = p;
-    inner.style.transform = `translate3d(0,${-(1 - p) * 140}px,0)`;
-    inner.style.opacity = (0.25 + 0.75 * p).toFixed(3);
+  $('#tema').onclick = () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; guarda('ive-theme', t); $('#metaTheme').content = t === 'dark' ? '#1d1d1f' : '#ffffff';
   };
-  addEventListener('scroll', run, { passive: true });
-  addEventListener('resize', run);
-  run();
-})();
 
+  /* o ponto olha na direção do cursor e sorri nos botões de conversa */
+  if (mouse && !calmo) {
+    const olhos = $$('.look'); let q = 0;
+    addEventListener('mousemove', ev => { if (q) return; q = requestAnimationFrame(() => { q = 0; olhos.forEach(g => {
+      const r = g.ownerSVGElement.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      const x = ev.clientX - r.left - r.width / 2, y = ev.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1, f = Math.min(1, d / 160);
+      g.style.transform = `translate(${(x / d * 9 * f).toFixed(1)}px,${(y / d * 9 * f).toFixed(1)}px)`;
+    }); }); }, { passive: true });
+  }
+  $$('.hero .btn, .azul .btn').forEach(b => { const f = $('.face', b.closest('section'));
+    ['mouseenter', 'focus'].forEach(e => b.addEventListener(e, () => f.classList.add('feliz'))); ['mouseleave', 'blur'].forEach(e => b.addEventListener(e, () => f.classList.remove('feliz'))); });
 
-/* ── SEÇÕES EM CARDS: encolhe ao sair, a próxima sobe ── */
-(function () {
-  const cards = [...document.querySelectorAll('.stack')];
-  cards.forEach((c, i) => { c.style.zIndex = 50 - i; });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const next = c => c.nextElementSibling;
-  const run = () => {
-    const vh = innerHeight;
-    cards.forEach(c => {
-      const r = c.getBoundingClientRect();
-      // 0 quando o fundo do card está no pé da tela, 1 quando chegou a 35% da altura
-      const p = Math.max(0, Math.min(1, (vh - r.bottom) / (vh * 0.65)));
-      c.style.transform = p ? `scale(${1 - p * 0.04})` : '';
-      const n = next(c); const inner = n && (n.querySelector(':scope > .wrap, :scope > .section-inner, :scope > .cta-inner, :scope > .footer-inner'));
-      if (inner && n.id !== 'ft') inner.style.transform = `translate3d(0,${(1 - p) * 70}px,0)`;
+  $('#mais').onclick = e => { const novos = $$('.pj[hidden]'); novos.forEach(p => { p.hidden = false; }); e.currentTarget.remove(); novos[0].focus({ preventScroll: true }); };
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.reveal, #ft').forEach(el => io.observe(el));
+
+  /* menu acompanha a seção */
+  const links = $$('nav a'), sec = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main > section').forEach(s => sec.observe(s));
+
+  /* celular: o print rola quando o projeto está no centro */
+  if (!mouse && !calmo) { const s = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('scanning', e.intersectionRatio > .9)), { threshold: [0, .9] }); $$('.pj').forEach(p => s.observe(p)); }
+
+  /* seções em cartão */
+  const cards = $$('.stack'); cards.forEach((c, i) => { c.style.zIndex = 50 - i; });
+  if (!calmo) {
+    const run = () => cards.forEach(c => {
+      if (c === cards[cards.length - 1]) return;
+      const p = Math.max(0, Math.min(1, (innerHeight - c.getBoundingClientRect().bottom) / (innerHeight * .65)));
+      c.style.transform = p ? `scale(${1 - p * .035})` : '';
     });
-  };
-  addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
+    addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
+  }
 })();
-
-/* ── PRINTS QUE ROLAM: no celular roda sozinho quando o card está no centro ── */
-(function () {
-  const shots = document.querySelectorAll('.shot.scan');
-  shots.forEach(sh => {
-    const img = sh.querySelector('img');
-    const set = () => { if (!img.naturalWidth) return;
-      const extra = img.naturalHeight / img.naturalWidth * sh.clientWidth - sh.clientHeight; // px a rolar
-      sh.style.setProperty('--scan', Math.max(4, Math.min(10, extra / 140)).toFixed(1) + 's'); };
-    img.complete ? set() : img.addEventListener('load', set);
-  });
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('scanning', e.intersectionRatio > 0.9)), { threshold: [0, 0.9, 1] });
-  shots.forEach(sh => io.observe(sh.closest('.work-card')));
-})();
-
-/* ── FAQ ── */
-document.querySelectorAll('.faq-question').forEach(q => {
-  q.addEventListener('click', () => {
-    const item = q.closest('.faq-item');
-    const was  = item.classList.contains('active');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-    if (!was) item.classList.add('active');
-  });
-});
 </script>
 </body>
 </html>
